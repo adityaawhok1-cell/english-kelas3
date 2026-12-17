@@ -1,259 +1,1827 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en" data-theme="auto">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>My English Adventure – Kelas 3</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2E8B00">
+<title>BacaHTML</title>
 <style>
-:root{--bg:#EEF6FF;--ink:#22304A;--sun:#FFC93C;--tom:#FF6B5B;--teal:#19B5A5;--grape:#7B5CFF;--c:var(--tom)}
+:root{
+  --bg:#E6F4FF; --card:#FFFFFF; --ink:#262626; --muted:#555555; --line:#BFDDF0;
+  --green:#2E8B00; --green-d:#226800; --blue:#1A8FD8; --blue-d:#1370A8;
+  --orange:#D96F00; --orange-d:#A85500; --purple:#8E4FD8; --purple-d:#6B38A8; --red:#D93636;
+  --mark:#FFE066; --mark-line:#E0B800; --mark-ink:#262626;
+  --fs:24px;
+  --ui:"Nunito","Baloo 2",ui-rounded,"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root[data-theme="auto"]{
+    --bg:#0F1A24; --card:#1A2835; --ink:#F3F7FA; --muted:#B4C3CF; --line:#2F4354;
+    --mark:#6B5300; --mark-line:#A98300; --mark-ink:#FFF3C0;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1A24; --card:#1A2835; --ink:#F3F7FA; --muted:#B4C3CF; --line:#2F4354;
+  --mark:#6B5300; --mark-line:#A98300; --mark-ink:#FFF3C0;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo 2","Nunito","Quicksand","Trebuchet MS",ui-rounded,system-ui,sans-serif;font-size:18px;font-weight:700;line-height:1.35}
-button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:48px;min-width:48px;border-radius:18px;padding:10px 16px;background:#fff;box-shadow:0 4px 0 rgba(34,48,74,.16)}
-button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(34,48,74,.16)}
-button:focus-visible{outline:4px solid var(--grape);outline-offset:2px}
-#app{max-width:880px;margin:0 auto;padding:12px 14px 40px;padding-top:max(12px,env(safe-area-inset-top))}
-body.so #app{padding-bottom:340px}
-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-header h1{flex:1;margin:0;font-size:1.25rem;line-height:1.1}
-.chip{background:var(--sun);font-size:1.1rem}
-.hero{display:flex;align-items:center;gap:12px;margin:6px 0 16px}
-.mas{font-size:64px;background:none;box-shadow:none;padding:0}
-.bub{background:#fff;border-radius:20px;padding:12px 16px;flex:1}
-.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.mc4{display:block;text-align:left;background:var(--c);color:#fff;padding:16px 18px;border-radius:26px;box-shadow:0 6px 0 rgba(34,48,74,.22)}
-.mc4 .e{font-size:48px;display:block}
-.mc4 b{font-size:1.25rem;display:block}
-.mc4 small{font-size:1rem;opacity:.95}
-.tabs{display:flex;gap:10px;margin-bottom:14px}
-.tabs button{flex:1}
-.tabs .on{background:var(--c);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px}
-.grid.n{grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:10px}
-.gh{margin:16px 0 8px;font-size:1.05rem}
-.card{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:22px}
-.card .e{font-size:44px;line-height:1.1}
-.card.on{outline:5px solid var(--c);background:#FFF8DE}
-.grid.n .card{padding:8px 2px}
-.grid.n .e{font-size:1.5rem}
-.sheet{position:fixed;left:0;right:0;bottom:0;max-height:72vh;overflow:auto;background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -6px 24px rgba(34,48,74,.2);padding:16px 18px calc(18px + env(safe-area-inset-bottom));text-align:center;display:none;z-index:5}
-.sheet.open{display:block}
-.sheet .x{position:absolute;right:12px;top:10px}
-.sheet h2{margin:2px 0;font-size:1.9rem}
-.bigE{font-size:80px;line-height:1.1}
-.ph{margin:4px 0}
-.ph .wd{display:inline-block;margin:0 6px}
-.ph i{background:var(--sun);border-radius:10px;padding:2px 10px;margin:2px;font-style:normal;display:inline-block}
-.idn{margin:2px 0 8px;font-size:1rem;opacity:.8}
-.en{font-size:1.5rem;margin:6px 0}
-.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0}
-.sen{background:#E6F7F4;text-align:left;width:100%}
-.sen small{display:block;font-size:.9rem;opacity:.75}
-.go{background:var(--teal);color:#fff}
-.menu button.big{display:block;width:100%;margin-bottom:12px;padding:16px;font-size:1.2rem;text-align:left}
-.menu small{display:block;font-size:.95rem;opacity:.75}
-.pl{text-align:center}
-.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin:14px 0}
-.ch{font-size:2.6rem;min-height:104px;border-radius:24px;transition:opacity .2s,transform .2s}
-.ch.soft{opacity:.35;transform:scale(.94)}
-.ch.good{background:#C9F7D6;outline:4px solid #2BB673}
-.ch.hint{animation:pu .8s infinite;outline:5px solid var(--sun)}
-@keyframes pu{50%{transform:scale(1.07)}}
-.fb{min-height:34px;font-size:1.2rem;margin:6px 0}
-.blk{font-size:22px;line-height:1.2;letter-spacing:0}
-.scene{position:relative;height:230px;background:linear-gradient(#BDE5FF 0 62%,#BFE8A8 62%);border-radius:24px;overflow:hidden;margin:10px 0}
-.sheet .scene{height:170px}.sheet .ob{font-size:46px}.sheet .cat{font-size:34px}
-.ob,.cat,.slot{position:absolute;transform:translate(-50%,-50%)}
-.ob{font-size:64px;z-index:2}
-.cat{font-size:44px;transition:left .4s,top .4s}
-.slot{width:56px;height:56px;padding:0;border-radius:50%;border:3px dashed #fff;background:rgba(255,255,255,.4);z-index:4;box-shadow:none}
-.slot:active{transform:translate(-50%,-50%) scale(.92);box-shadow:none}
-.slot.hint{background:var(--sun)}
-.bd{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.bd div{background:#fff;border-radius:22px;padding:14px 8px;text-align:center}
-.bd .e{font-size:48px}
-.bd .lock{filter:grayscale(1);opacity:.45}
-.bd small{display:block;font-size:.9rem;opacity:.8}
-.ov{position:fixed;inset:0;background:rgba(34,48,74,.6);display:flex;align-items:center;justify-content:center;padding:18px;z-index:10}
-.mc{background:#fff;border-radius:28px;padding:22px;max-width:420px;text-align:center}
-.mc .big{font-size:64px}
-.mc h2{margin:0}
-#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:20px;z-index:20;display:none}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--ui);font-weight:700;
+  padding-top:env(safe-area-inset-top,0px);overflow:hidden;
+}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--blue);outline-offset:2px}
+svg{width:1.6rem;height:1.6rem;display:block}
+.fill{fill:currentColor}
+
+.view{display:flex;flex-direction:column;height:100%}
+.top{
+  display:flex;align-items:center;gap:.6rem;padding:.6rem .9rem;
+  background:var(--card);border-bottom:4px solid var(--green);
+}
+.logo{flex:1;font-size:1.5rem;font-weight:900;color:var(--green);display:flex;align-items:center;gap:.4rem}
+.top h1{flex:1;margin:0;font-size:1.15rem;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.round{
+  width:3rem;height:3rem;flex:none;border-radius:50%;border:3px solid var(--blue);border-bottom-width:5px;
+  background:var(--card);font-size:1.4rem;line-height:1;display:grid;place-items:center;cursor:pointer;color:var(--blue-d);
+}
+.round:active{transform:translateY(2px);border-bottom-width:3px}
+.round svg{width:1.5rem;height:1.5rem}
+.scroll{flex:1;overflow-y:auto;padding:1rem 1rem 2rem}
+.wrap{max-width:34rem;margin:0 auto}
+
+/* home */
+.hello{font-size:1.35rem;font-weight:900;margin:.2rem 0 .4rem}
+.sec{font-size:1.25rem;font-weight:900;margin:1.4rem 0 .7rem}
+.sub{font-size:1.05rem;font-weight:900;margin:1.2rem 0 .6rem;color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:.7rem}
+.card{
+  --c:var(--green);
+  flex:1;min-width:0;display:flex;align-items:center;gap:.9rem;text-align:left;
+  padding:.8rem .9rem;background:var(--card);color:var(--ink);cursor:pointer;
+  border:3px solid var(--line);border-bottom-width:6px;border-radius:20px;
+}
+.card:active{transform:translateY(3px);border-bottom-width:3px}
+.card.c2{--c:var(--orange)} .card.c3{--c:var(--purple)} .card.blue{--c:var(--blue);border-color:var(--blue)}
+.ico{
+  width:3.6rem;height:3.6rem;flex:none;border-radius:50%;display:grid;place-items:center;font-size:2rem;
+  background:var(--c);box-shadow:0 4px 0 rgba(0,0,0,.25);
+}
+.ico.sm{width:2.8rem;height:2.8rem;font-size:1.5rem;box-shadow:none}
+.txt{min-width:0}
+.txt b{display:block;font-size:1.2rem;font-weight:900;line-height:1.25}
+.txt small{display:block;font-size:.95rem;color:var(--muted);font-weight:700;margin-top:.1rem}
+.rc{display:flex;gap:.5rem;align-items:stretch}
+.rc .card b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.del{
+  width:3rem;flex:none;border-radius:20px;border:3px solid var(--line);border-bottom-width:6px;
+  background:var(--card);color:var(--red);font-size:1.2rem;font-weight:900;cursor:pointer;
+}
+
+/* reader */
+.tip{max-width:36rem;margin:0 auto .6rem;font-size:1rem;color:var(--muted);font-weight:800;text-align:center}
+#rText{
+  max-width:36rem;margin:0 auto;background:var(--card);border-radius:22px;padding:1.2rem 1.1rem;
+  border:3px solid var(--line);border-bottom-width:6px;
+  font-size:var(--fs);line-height:1.9;font-weight:600;
+}
+#rText p{margin:0 0 1em}
+#rText p:last-child{margin-bottom:0}
+#rText h2{font-size:1.2em;line-height:1.35;margin:1.2em 0 .5em;font-weight:900;color:var(--blue-d)}
+#rText h2:first-child{margin-top:0}
+.u{border-radius:.3em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.u.on{background:var(--mark);color:var(--mark-ink);box-shadow:0 2px 0 var(--mark-line)}
+.w{cursor:pointer;border-radius:.25em}
+.w.hit{background:var(--blue);color:#fff}
+
+.pic{
+  flex:none;display:flex;justify-content:center;align-items:center;height:10.6rem;padding:.5rem;
+  background:var(--bg);border-bottom:4px solid var(--line);
+}
+.pic svg{height:100%;width:auto;max-width:100%;border-radius:18px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.thumb{width:6.4rem;height:3.2rem;flex:none;border-radius:12px;overflow:hidden;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+.thumb svg{display:block;width:100%;height:100%}
+.ic{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.ic.fl{fill:currentColor}
+.round .ic{width:1.5rem;height:1.5rem}
+.logo-ico{width:1.8rem;height:1.8rem;display:inline-block}
+.hico{display:inline-block;width:1.5rem;height:1.5rem;vertical-align:-.3rem;margin-right:.45rem}
+.hico.g{color:var(--green)} .hico.b{color:var(--blue)}
+.ico .ic{width:55%;height:55%;color:#fff}
+.cbtn .big{width:1.7rem;height:1.7rem;display:block}
+.pic.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.6);opacity:.3}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@media (orientation:landscape) and (max-height:520px){.pic{display:none}}
+.card .thumb{margin-right:.1rem}
+footer{
+  background:var(--card);border-top:4px solid var(--line);
+  padding:.6rem .8rem calc(.7rem + env(safe-area-inset-bottom,0px));
+}
+.prog{display:flex;align-items:center;gap:.7rem;max-width:36rem;margin:0 auto .5rem}
+.prog input{flex:1;height:2rem;accent-color:var(--green)}
+.prog span{font-size:.95rem;font-weight:900;min-width:4.8rem;text-align:right;font-variant-numeric:tabular-nums}
+.ctrl{display:flex;align-items:flex-end;justify-content:center;gap:.5rem;max-width:36rem;margin:0 auto}
+.cbtn{
+  --c:var(--blue);
+  width:4.9rem;padding:.45rem .1rem .4rem;display:flex;flex-direction:column;align-items:center;gap:.1rem;
+  background:var(--card);color:var(--c);cursor:pointer;
+  border:3px solid var(--c);border-bottom-width:6px;border-radius:18px;
+}
+.cbtn.orange{--c:var(--orange-d)}
+.cbtn:active,.playbtn:active{transform:translateY(3px);border-bottom-width:3px}
+.cbtn i,.playbtn i{font-style:normal;font-size:.8rem;font-weight:900;color:var(--ink);line-height:1.1}
+.cbtn b{font-size:.95rem;font-weight:900;line-height:1.1;color:var(--ink)}
+.playbtn{
+  width:6rem;padding:.55rem .2rem .5rem;display:flex;flex-direction:column;align-items:center;gap:.15rem;
+  background:var(--green);color:#fff;cursor:pointer;
+  border:0;border-bottom:7px solid var(--green-d);border-radius:24px;
+}
+.playbtn svg{width:2.2rem;height:2.2rem}
+.playbtn i{color:#fff;font-size:.95rem}
+
+/* tools, quiz, cards */
+.tools{max-width:36rem;margin:0 auto .7rem;display:flex;gap:.6rem}
+.tools .btn{padding:.6rem .8rem;font-size:1rem}
+.tr{
+  max-width:36rem;margin:0 auto .8rem;background:var(--card);border:3px dashed var(--orange);border-radius:18px;
+  padding:.7rem 1rem;font-size:1.1rem;line-height:1.6;font-weight:800;
+}
+.qq{font-size:1.35rem;font-weight:900;margin:0;line-height:1.35}
+.qid{font-size:.95rem;color:var(--muted);margin:.1rem 0 0;font-weight:700}
+.qpic{display:flex;justify-content:center;height:7.5rem}
+.qpic svg{height:100%;width:auto;border-radius:16px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.qgrid{display:flex;flex-direction:column;gap:.6rem}
+.qgrid.pics{flex-direction:row}
+.qopt{
+  flex:1;padding:.8rem;border-radius:16px;border:3px solid var(--line);border-bottom-width:6px;
+  background:var(--card);color:var(--ink);font-size:1.15rem;font-weight:900;cursor:pointer;text-align:center;
+}
+.qopt:active{transform:translateY(3px);border-bottom-width:3px}
+.qopt.isimg{padding:.3rem}
+.qopt.isimg svg{width:100%;height:auto;border-radius:12px;display:block}
+.qopt.ok{background:var(--green);color:#fff;border-color:var(--green-d)}
+.qopt.soft{opacity:.45;border-style:dashed;transform:none}
+.idonly{display:none} body.help .idonly{display:inline}
+.qfeed{font-size:1.1rem;font-weight:900;min-height:1.5rem;text-align:center;margin:0}
+.stars{font-size:3rem;text-align:center;line-height:1.2}
+.score{font-size:1.4rem;font-weight:900;text-align:center;margin:0}
+.cpic{display:flex;justify-content:center;align-items:center;height:11rem}
+.cpic svg{height:100%;width:auto;max-width:100%;border-radius:18px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.cword{font-size:2.2rem;font-weight:900;justify-content:center;color:var(--green)}
+.cid{font-size:1.4rem;text-align:center;color:var(--muted);font-weight:800;margin:0}
+.ccount{text-align:center}
+
+/* learn mode */
+.round.sm{width:2.6rem;height:2.6rem;font-size:.95rem;font-weight:900}
+.round[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue-d)}
+.top .round.sm{margin-left:-.2rem}
+#lBody{padding:.8rem 1rem 1.2rem}
+.lwrap{max-width:36rem;margin:0 auto;display:flex;flex-direction:column;gap:.8rem}
+.lsteps{display:flex;justify-content:center;gap:.6rem}
+.lstep{width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;font-size:1.25rem;background:var(--card);border:3px solid var(--line)}
+.lstep.done{border-color:var(--green)}
+.lstep.on{border-color:var(--green-d);background:var(--green);box-shadow:0 3px 0 var(--green-d)}
+.lgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+.lgrid>*:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - .35rem)}
+.ltile{
+  position:relative;padding:.3rem;border-radius:20px;border:3px solid var(--line);border-bottom-width:6px;overflow:hidden;
+  background:var(--card);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.15rem;
+}
+.ltile:active{transform:translateY(3px);border-bottom-width:3px}
+.ltile svg{width:100%;height:auto;border-radius:14px;display:block}
+.ltile .lw{font-size:1.15rem;font-weight:900;padding:.05rem 0 .15rem}
+.ltile.seen::after{content:"⭐";position:absolute;top:.15rem;right:.3rem;font-size:1.2rem}
+.ltile.ok{border-color:var(--green);background:#EAF8DD}
+.ltile .burst{position:absolute;inset:0;display:grid;place-items:center;font-size:3.2rem;pointer-events:none;animation:burst 1s ease-out forwards}
+@keyframes burst{0%{transform:scale(.3);opacity:0}30%{transform:scale(1.3);opacity:1}100%{transform:scale(1.6) translateY(-1rem);opacity:0}}
+.lcap{min-height:3.4rem;text-align:center;background:var(--card);border:3px dashed var(--line);border-radius:18px;padding:.5rem .8rem}
+.lcap .t1{font-size:1.45rem;font-weight:900;color:var(--green-d);line-height:1.3}
+.lcap .t2{font-size:1.15rem;font-weight:800;color:var(--ink);margin-top:.1rem}
+.lhelp{font-size:.95rem;color:var(--muted);font-weight:800;margin-top:.15rem}
+body:not(.help) .lhelp{display:none}
+#learn:not(.read) .ltext{display:none}
+#learn:not(.read) .lcap:not(.hashelp){display:none}
+.lprog{text-align:center;font-size:1.4rem;letter-spacing:.15rem}
+.lhi{display:flex;align-items:center;justify-content:center;gap:.6rem;font-size:1.3rem;padding:1rem}
+.seg{display:flex;gap:.6rem}
+.seg .btn[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green-d)}
+.lchar svg{width:100%;height:auto;border-radius:18px;display:block;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.lbig{display:flex;flex-direction:column;align-items:center;gap:.3rem;background:var(--card);border:3px solid var(--line);border-bottom-width:6px;border-radius:20px;padding:.4rem}
+.lbig svg{width:100%;height:auto;border-radius:14px;display:block}
+.lturn{display:none;text-align:center;font-size:1.4rem;font-weight:900;color:var(--orange-d);animation:pulse 1s ease-in-out infinite}
+.lturn.show{display:block}
+.lsticker{font-size:6rem;text-align:center;line-height:1.1;animation:pop .6s ease-out}
+.lstickers{font-size:1.8rem;text-align:center;line-height:1.5;word-break:break-all}
+.lfoot-row{display:flex;gap:.6rem;max-width:36rem;margin:0 auto}
+.btn.big{font-size:1.2rem;padding:.9rem .8rem}
+.btn.pulse{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes aSwing{0%,100%{transform:perspective(500px) rotateY(0)}40%{transform:perspective(500px) rotateY(-38deg)}70%{transform:perspective(500px) rotateY(-20deg)}}
+@keyframes aBounce{0%,100%{transform:translateY(0)}30%{transform:translateY(-14px)}60%{transform:translateY(0)}80%{transform:translateY(-6px)}}
+@keyframes aWiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}80%{transform:rotate(-3deg)}}
+@keyframes aTilt{0%,100%{transform:rotate(0)}40%,70%{transform:rotate(14deg)}}
+@keyframes aFlash{0%,100%{filter:brightness(1)}25%,75%{filter:brightness(1.35) saturate(1.2)}50%{filter:brightness(.8)}}
+@keyframes aSway{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes aRoll{0%{transform:translateX(0)}35%{transform:translateX(16px)}70%{transform:translateX(-16px)}100%{transform:translateX(0)}}
+@keyframes aWave{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes aNope{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes aHint{0%,100%{box-shadow:0 0 0 0 rgba(255,200,0,.0);transform:scale(1)}50%{box-shadow:0 0 0 8px rgba(255,200,0,.65);transform:scale(1.04)}}
+.a-swing svg{transform-origin:left center;animation:aSwing 1.1s ease-in-out}
+.a-bounce{animation:aBounce .9s ease-out}
+.a-wiggle{animation:aWiggle .9s ease-in-out}
+.a-tilt svg{transform-origin:50% 90%;animation:aTilt 1.2s ease-in-out}
+.a-flash svg{animation:aFlash 1.2s ease-in-out}
+.a-sway svg{animation:aSway 1.2s ease-in-out}
+.a-roll svg{animation:aRoll 1.1s ease-in-out}
+.a-wave{animation:aWave .9s ease-in-out}
+.a-pulse{animation:pulse .6s ease-in-out 2}
+.a-nope{animation:aNope .4s ease-in-out}
+.ltile.hint{animation:aHint 1.1s ease-in-out infinite;border-color:#E0B800}
+
+/* dialog */
+dialog{width:min(100%,30rem);max-width:none;padding:0;border:0;background:transparent;color:var(--ink);margin:auto}
+@media (max-width:600px){dialog{margin:auto auto 0 auto}}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.sheet{
+  background:var(--card);border-radius:26px 26px 0 0;border:4px solid var(--green);border-bottom:0;
+  padding:1.2rem 1.2rem calc(1.2rem + env(safe-area-inset-bottom,0px));
+  display:flex;flex-direction:column;gap:.9rem;max-height:92vh;overflow-y:auto;
+}
+@media (min-width:601px){.sheet{border-radius:26px;border-bottom:4px solid var(--green)}}
+.sheet h2{margin:0;font-size:1.3rem;font-weight:900}
+.f{display:flex;flex-direction:column;gap:.4rem;font-size:1.05rem;font-weight:900}
+.f select{width:100%;padding:.75rem;border-radius:14px;border:3px solid var(--line);background:var(--bg);font-weight:700;font-size:1rem}
+.f input[type=range]{width:100%;height:2rem;accent-color:var(--green)}
+.val{float:right;color:var(--muted)}
+.row{display:flex;gap:.6rem}
+.btn{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.8rem 1rem;border-radius:16px;font-size:1.05rem;font-weight:900;cursor:pointer;
+  background:var(--card);color:var(--ink);border:3px solid var(--line);border-bottom-width:6px;
+}
+.btn.primary{background:var(--green);color:#fff;border-color:var(--green-d)}
+.btn:active{transform:translateY(3px);border-bottom-width:3px}
+.hint{font-size:.92rem;color:var(--muted);margin:0;line-height:1.5}
+
+/* game */
+#game{position:fixed;inset:0;z-index:50;background:#1B1B1B;display:flex;flex-direction:column}
+#gameBar{
+  order:1;flex:none;display:flex;align-items:center;gap:.5rem;background:#1B1B1B;
+  padding:.35rem .6rem;padding-top:calc(.35rem + env(safe-area-inset-top,0px));
+}
+#gameBack{
+  display:flex;align-items:center;gap:.4rem;padding:.4rem 1rem;border-radius:2rem;
+  border:2px solid #fff;background:#333;color:#fff;font-size:1rem;font-weight:900;cursor:pointer;
+}
+#gameBack:active{background:#555}
+#game iframe{order:2;flex:1 1 0;min-height:0;min-width:0;width:100%;border:0;background:#fff}
+@media (orientation:landscape) and (max-height:520px){
+  #game{flex-direction:row}
+  #gameBar{flex-direction:column;justify-content:flex-start;padding:.5rem .4rem}
+  #gameBack{width:2.8rem;height:2.8rem;padding:0;justify-content:center;font-size:1.3rem}
+  #gameBack .lbl{display:none}
+}
+
+#toast{
+  position:fixed;left:50%;top:calc(4.8rem + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:80;
+  background:#262626;color:#fff;padding:.7rem 1.1rem;border-radius:16px;font-size:1rem;font-weight:800;
+  max-width:92%;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;
+}
+#toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div id="app"></div>
-<div id="sheet" class="sheet" role="dialog" aria-live="polite"></div>
-<div id="toast"></div>
+
+<!-- HOME -->
+<section class="view" id="home">
+  <header class="top">
+    <div class="logo"><span class="logo-ico" data-ico="book" aria-hidden="true"></span> BacaHTML</div>
+    <button class="round" data-open="set" data-ico="gear" aria-label="Settings"></button>
+  </header>
+  <div class="scroll">
+    <div class="wrap">
+      <p class="hello">Hello! Let's learn English!</p>
+
+      <h2 class="sec"><span class="hico g" data-ico="gamepad" aria-hidden="true"></span>Play &amp; Learn</h2>
+      <button class="card c3" id="openLearn">
+        <span class="thumb" id="learnThumb" aria-hidden="true"></span>
+        <span class="txt"><b>Play &amp; Learn</b><small>Touch, listen, find</small></span>
+      </button>
+
+      <h2 class="sec"><span class="hico g" data-ico="book" aria-hidden="true"></span>Stories</h2>
+      <div class="list" id="stories"></div>
+
+      <h2 class="sec"><span class="hico g" data-ico="cards" aria-hidden="true"></span>Words</h2>
+      <button class="card c2" id="openCards">
+        <span class="ico" data-ico="cards" aria-hidden="true"></span>
+        <span class="txt"><b>Word Cards</b><small>Pictures &amp; sounds</small></span>
+      </button>
+
+      <h2 class="sec"><span class="hico b" data-ico="gamepad" aria-hidden="true"></span>Games</h2>
+      <label class="card blue" style="cursor:pointer">
+        <span class="ico" data-ico="plus" aria-hidden="true"></span>
+        <span class="txt"><b>Open a game</b><small>Pick a game</small></span>
+        <input type="file" id="fileGame" accept=".html,.htm,.xhtml,text/html" hidden>
+      </label>
+      <h3 class="sub" id="recentHead" hidden>My games</h3>
+      <div class="list" id="recent" style="margin-top:.7rem"></div>
+    </div>
+  </div>
+</section>
+
+<!-- READER -->
+<section class="view" id="reader" hidden>
+  <header class="top">
+    <button class="round" id="rBack" aria-label="Back to home">
+      <svg class="fill" viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>
+    </button>
+    <h1 id="rTitle">Story</h1>
+    <button class="round" data-open="set" data-ico="gear" aria-label="Settings"></button>
+  </header>
+  <div class="pic" id="pic" aria-hidden="true"></div>
+  <div class="scroll" id="rScroll">
+    <p class="tip">👆 Tap a word to hear it<span class="idonly"> · Ketuk kata untuk mendengar</span></p>
+    <div class="tools">
+      <button class="btn" id="btnTr" aria-pressed="false">🇮🇩 Bantu ID</button>
+      <button class="btn" id="btnQuiz">⭐ Quiz</button>
+    </div>
+    <div class="tr" id="trBox" hidden></div>
+    <article id="rText"></article>
+  </div>
+  <footer>
+    <div class="prog">
+      <input type="range" id="pos" min="0" max="0" value="0" aria-label="Reading position">
+      <span id="posLabel">0 / 0</span>
+    </div>
+    <div class="ctrl">
+      <button class="cbtn orange" id="speed" aria-label="Change speed">
+        <span class="big" id="speedIco" aria-hidden="true"></span><b id="speedTxt">Normal</b><i>Speed</i>
+      </button>
+      <button class="cbtn" id="prev" aria-label="Previous sentence">
+        <svg class="fill" viewBox="0 0 24 24" style="margin:.1rem 0"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg><i>Previous</i>
+      </button>
+      <button class="playbtn" id="play" aria-label="Play"></button>
+      <button class="cbtn" id="next" aria-label="Next sentence">
+        <svg class="fill" viewBox="0 0 24 24" style="margin:.1rem 0"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg><i>Next</i>
+      </button>
+    </div>
+  </footer>
+</section>
+
+<!-- LEARN -->
+<section class="view" id="learn" hidden>
+  <header class="top">
+    <button class="round" id="lBack" aria-label="Back">
+      <svg class="fill" viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>
+    </button>
+    <h1 id="lTitle">Play &amp; Learn</h1>
+    <button class="round sm" id="lRead" aria-pressed="true" aria-label="Show words (read mode)">Aa</button>
+    <button class="round sm" id="lHelp" aria-pressed="false" aria-label="Help in Indonesian">ID</button>
+    <button class="round" data-open="set" data-ico="gear" aria-label="Settings"></button>
+  </header>
+  <div class="scroll" id="lBody"><div class="lwrap" id="lWrap"></div></div>
+  <footer id="lFoot" hidden>
+    <div class="lfoot-row">
+      <button class="btn big" id="lHear" aria-label="Hear again">🔊 Hear again</button>
+      <button class="btn primary big" id="lNext" hidden>Next ›</button>
+    </div>
+  </footer>
+</section>
+
+<!-- GAME -->
+<div id="game" hidden>
+  <div id="gameBar"><button id="gameBack" aria-label="Back to menu"><span aria-hidden="true">←</span><span class="lbl">Back</span></button></div>
+</div>
+
+<dialog id="dlgSet">
+  <div class="sheet">
+    <h2>Settings</h2>
+    <label class="f">Voice
+      <select id="voice"></select>
+    </label>
+    <p class="hint" id="voiceHint" hidden>English voice not found. Install English voice data in your phone's Text-to-speech settings, then reopen the app.</p>
+    <label class="f">Speed <span class="val" id="rateVal"></span>
+      <input type="range" id="rate" min="0.5" max="1.5" step="0.05">
+    </label>
+    <label class="f">Pitch <span class="val" id="pitchVal"></span>
+      <input type="range" id="pitch" min="0.5" max="1.5" step="0.05">
+    </label>
+    <div class="f">Letter size
+      <div class="row">
+        <button class="btn" id="fsDown" aria-label="Smaller letters">A−</button>
+        <button class="btn" id="fsUp" aria-label="Bigger letters">A+</button>
+      </div>
+    </div>
+    <label class="f">Theme
+      <select id="theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
+    <label class="f">Learning level
+      <select id="lvl">
+        <option value="basic">Beginner (3–5 years)</option>
+        <option value="advanced">Advanced (6–8 years)</option>
+      </select>
+    </label>
+    <label class="f">Learning mode
+      <select id="rdm">
+        <option value="read">Read mode (picture + sound + words)</option>
+        <option value="pre">Pre-reading (picture + sound only)</option>
+      </select>
+    </label>
+    <label class="f">Help in Indonesian (Bantu ID)
+      <select id="hlp">
+        <option value="off">Off</option>
+        <option value="on">On</option>
+      </select>
+    </label>
+    <p class="hint">Level berlaku untuk sesi Play &amp; Learn berikutnya. Bantu ID menampilkan arti singkat bahasa Indonesia.</p>
+    <button class="btn primary" data-close>Done</button>
+  </div>
+</dialog>
+
+<dialog id="dlgQuiz">
+  <div class="sheet">
+    <h2 id="qTitle">Quiz</h2>
+    <p class="hint" id="qCount"></p>
+    <div id="qBody" style="display:flex;flex-direction:column;gap:.7rem"></div>
+    <p class="qfeed" id="qFeed"></p>
+    <button class="btn primary" id="qNext" hidden>Next ›</button>
+    <button class="btn" data-close>Close</button>
+  </div>
+</dialog>
+
+<dialog id="dlgCards">
+  <div class="sheet">
+    <h2>Word Cards</h2>
+    <div class="cpic" id="cPic" aria-hidden="true"></div>
+    <button class="btn cword" id="cWord" aria-label="Hear the word"><span id="cWordTxt"></span></button>
+    <p class="cid" id="cId"></p>
+    <p class="hint ccount" id="cNum"></p>
+    <div class="row">
+      <button class="btn" id="cPrev" aria-label="Previous word">‹ Back</button>
+      <button class="btn" id="cNext" aria-label="Next word">Next ›</button>
+    </div>
+    <button class="btn primary" id="cPractice">⭐ Practice</button>
+    <button class="btn" data-close>Close</button>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/"/g,'&quot;');
-const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-const rnd=a=>a[Math.random()*a.length|0];
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const synth = window.speechSynthesis;
 
-/* ---------- Suara (MP3 di folder audio/ + Fallback TTS) ---------- */
-const TTS='speechSynthesis' in window;let V=null,curAudio=null;
-function pick(){const v=speechSynthesis.getVoices();V=v.find(x=>x.lang==='en-US')||v.find(x=>x.lang.indexOf('en')==0)||null}
-if(TTS){pick();speechSynthesis.onvoiceschanged=pick}
-const slug=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.mp3';
-function stopAudio(){if(curAudio){curAudio.pause();curAudio.currentTime=0;curAudio=null}if(TTS)speechSynthesis.cancel()}
-function sayTTS(t,r=.85,cb){if(!TTS){cb&&cb();return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=r;if(V)u.voice=V;if(cb)u.onend=cb;speechSynthesis.speak(u)}
-function say(t,r=.85,cb){
- stopAudio();
- const a=new Audio('audio/'+slug(t));
- a.playbackRate=r<=.6?.65:1;
- curAudio=a;
- let done=false;
- const next=()=>{if(!done){done=true;cb&&cb()}};
- a.onended=next;
- a.onerror=()=>{curAudio=null;sayTTS(t,r,next)};
- const p=a.play();
- if(p&&p.catch)p.catch(()=>{curAudio=null;sayTTS(t,r,next)});
+/* ---------- speech engine: Android native (APK) or browser ---------- */
+const CAP = window.Capacitor;
+const isNative = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
+const plugin = n => {
+  try { if (isNative && CAP.Plugins && (!CAP.isPluginAvailable || CAP.isPluginAvailable(n))) return CAP.Plugins[n] || null; }
+  catch (e) {}
+  return null;
+};
+const NATIVE_TTS = plugin('TextToSpeech');
+const APP = plugin('App');
+const HAS_TTS = !!(NATIVE_TTS || synth);
+function stopSpeech() {
+  try {
+    if (NATIVE_TTS) { const r = NATIVE_TTS.stop(); if (r && r.catch) r.catch(() => {}); }
+    else if (synth) synth.cancel();
+  } catch (e) {}
 }
 
-/* ---------- Data ---------- */
-const like=(w,i,sw)=>[['I like '+(sw||w)+'.','Aku suka '+i+'.'],["I don't like "+(sw||w)+'.','Aku tidak suka '+i+'.']];
-const N1=['','one','two','three','four','five','six','seven','eight','nine'],P1=['','wan','tu','thri','for','faiv','siks','se-ven','eit','nain'];
-const TN={2:['twenty','twen-ti'],3:['thirty','ther-ti'],4:['forty','for-ti'],5:['fifty','fif-ti']};
-const nums=[];
-for(let n=21;n<=50;n++){const t=n/10|0,o=n%10;const w=o?TN[t][0]+'-'+N1[o]:TN[t][0],p=o?TN[t][1]+' '+P1[o]:TN[t][1];
- nums.push({w,e:''+n,n,p,id:'angka '+n,x:t*10+(o?' + '+o:'')+' = '+n,s:[['There are '+w+' stars.','Ada '+n+' bintang.']]})}
-const days=[['Monday','mon-dei','Senin','🔴'],['Tuesday','tyus-dei','Selasa','🟠'],['Wednesday','wens-dei','Rabu','🟡'],['Thursday','ters-dei','Kamis','🟢'],['Friday','frai-dei','Jumat','🔵'],['Saturday','sa-ter-dei','Sabtu','🟣'],['Sunday','san-dei','Minggu','🟤']]
- .map(d=>({w:d[0],p:d[1],id:d[2],e:d[3],t:1,g:'d',s:[['Today is '+d[0]+'.','Hari ini hari '+d[2]+'.']]}));
-const hob=(w,p,i,e)=>({w,p,id:i,e,g:'h',s:[['I like '+w+'.','Aku suka '+i+'.'],['My hobby is '+w+'.','Hobiku '+i+'.']]});
-const room=(w,p,i,e,en,idn)=>({w,p,id:i,e,g:'r',s:[[en,idn]]});
-const prep=(w,p,i,pos,e)=>({w,p,id:i,e,pos,g:'p',s:[['The cat is '+w+' the house.','Kucing ada '+i+' rumah.']]});
-const M=[
-{k:1,t:'Food & Drinks',i:'Makanan & Minuman',e:'🍛',c:'#FF6B5B',items:[
- {w:'fried rice',e:'🍛',p:'fraid rais',id:'nasi goreng',s:like('fried rice','nasi goreng')},
- {w:'noodle',e:'🍜',p:'nu-dol',id:'mi',s:like('noodle','mi','noodles')},
- {w:'fried chicken',e:'🍗',p:'fraid chi-ken',id:'ayam goreng',s:like('fried chicken','ayam goreng')},
- {w:'milk',e:'🥛',p:'milk',id:'susu',s:like('milk','susu')},
- {w:'tea',e:'🍵',p:'ti',id:'teh',s:like('tea','teh')},
- {w:'water',e:'💧',p:'wo-ter',id:'air',s:like('water','air')}]},
-{k:2,t:'Days & Hobbies',i:'Hari & Hobi',e:'📅',c:'#F2A900',gl:{d:'Nama Hari',h:'Hobi'},items:[...days,
- hob('swimming','swi-ming','berenang','🏊'),hob('riding a bike','rai-ding e baik','naik sepeda','🚴'),
- hob('reading','ri-ding','membaca','📖'),hob('playing football','plei-ing fut-bol','bermain sepak bola','⚽')]},
-{k:3,t:'School Rooms & Prepositions',i:'Ruang Sekolah & Posisi',e:'🏫',c:'#19B5A5',gl:{r:'Ruang Sekolah',p:'Posisi (lihat gambar!)'},items:[
- room('library','lai-bre-ri','perpustakaan','📚','I read books in the library.','Aku membaca buku di perpustakaan.'),
- room('canteen','kan-tin','kantin','🍱','I eat in the canteen.','Aku makan di kantin.'),
- room('classroom','klas-rum','ruang kelas','🏫','I study in the classroom.','Aku belajar di ruang kelas.'),
- room('schoolyard','skul-yard','halaman sekolah','🌳','I play in the schoolyard.','Aku bermain di halaman sekolah.'),
- prep('in front of','in frant ov','di depan','front','🔽'),prep('behind','bi-haind','di belakang','behind','🔼'),
- prep('beside','bi-said','di samping','beside','◀️'),
- {w:'between',p:'bi-twin',id:'di antara',e:'↔️',pos:'between',g:'p',s:[['The cat is between the house and the tree.','Kucing ada di antara rumah dan pohon.']]}]},
-{k:4,t:'Numbers 21–50',i:'Angka 21–50',e:'🔢',c:'#7B5CFF',items:nums}];
-const POS={front:[30,88],behind:[32,36],beside:[8,55],between:[53,58]};
-const PQ={front:'Put the cat in front of the house.',behind:'Put the cat behind the house.',beside:'Put the cat beside the house.',between:'Put the cat between the house and the tree.'};
-const PI={front:'Taruh kucing di depan rumah.',behind:'Taruh kucing di belakang rumah.',beside:'Taruh kucing di samping rumah.',between:'Taruh kucing di antara rumah dan pohon.'};
-const MS=[['Touch something blue in your room!','Sentuh benda berwarna biru di kamarmu!'],['Jump three times!','Lompat tiga kali!'],['Stand up and turn around!','Berdiri dan berputar!'],['Clap your hands five times!','Tepuk tangan lima kali!'],['Pretend to swim!','Berpura-puralah berenang!'],['Find something round!','Cari benda yang bulat!'],['Walk like a duck!','Jalan seperti bebek!'],['Touch the door and come back!','Sentuh pintu lalu kembali!']];
-const BD=[
-{e:'🐣',n:'Anak Ayam Pintar',d:'Kumpulkan 5 bintang',f:s=>s.stars>=5},
-{e:'🌟',n:'Bintang Kecil',d:'Kumpulkan 15 bintang',f:s=>s.stars>=15},
-{e:'🦊',n:'Rubah Cerdas',d:'Kumpulkan 30 bintang',f:s=>s.stars>=30},
-{e:'🏆',n:'Juara Kelas',d:'Kumpulkan 60 bintang',f:s=>s.stars>=60},
-{e:'🍛',n:'Chef Cilik',d:'10 jawaban benar di Makanan',f:s=>s.ok[1]>=10},
-{e:'📅',n:'Si Rajin',d:'10 jawaban benar di Hari & Hobi',f:s=>s.ok[2]>=10},
-{e:'🏫',n:'Penjaga Sekolah',d:'10 jawaban benar di Ruang & Posisi',f:s=>s.ok[3]>=10},
-{e:'🔢',n:'Ahli Angka',d:'10 jawaban benar di Angka',f:s=>s.ok[4]>=10},
-{e:'🏃',n:'Pahlawan Gerak',d:'Selesaikan 3 Kartu Misi Gerak',f:s=>s.tpr>=3}];
+/* ---------- illustrations (SVG, drawn in code) ---------- */
+const ICONS = {
+  cards: '<svg viewBox="0 0 24 24" class="ic"><rect x="4" y="6.500" width="14" height="14" rx="2.500"/><path d="M8 3.500h11a2 2 0 0 1 2 2V16"/><path d="M8 12h6M8 15.500h4"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" class="ic" style="stroke-width:3.2"><path d="M12 5v14M5 12h14"/></svg>',
+  gamepad: '<svg viewBox="0 0 24 24" class="ic"><rect x="2.5" y="6.5" width="19" height="11.5" rx="5.7"/><path d="M8 9.8v5.2M5.4 12.4h5.2"/><circle cx="15.6" cy="11.2" r="1.1" fill="currentColor"/><circle cx="18.2" cy="13.8" r="1.1" fill="currentColor"/></svg>',
+  book: '<svg viewBox="0 0 24 24" class="ic"><path d="M12 6.5C9.800 5 6.800 4.600 3.500 5.200v13c3.300-.6 6.300-.2 8.500 1.300 2.200-1.500 5.200-1.900 8.500-1.300v-13c-3.300-.6-6.300-.2-8.500 1.300zM12 6.500v13"/></svg>',
+  turtle: '<svg viewBox="0 0 24 24" class="ic fl"><path d="M4 16a8 7 0 0 1 16 0z"/><circle cx="21" cy="13.500" r="2.300"/><rect x="6" y="16" width="3" height="3.500" rx="1"/><rect x="14" y="16" width="3" height="3.500" rx="1"/></svg>',
+  rabbit: '<svg viewBox="0 0 24 24" class="ic fl"><ellipse cx="9" cy="6.500" rx="2.100" ry="5"/><ellipse cx="15" cy="6.500" rx="2.100" ry="5"/><circle cx="12" cy="15.500" r="6.500"/></svg>',
+  rocket: '<svg viewBox="0 0 24 24" class="ic fl"><path d="M12 2c3.500 3 4.500 8 3.200 13H8.800C7.500 10 8.500 5 12 2z"/><path d="M8.800 13 5.500 18l4-1.200zM15.200 13l3.300 5-4-1.200z"/><path d="M12 17v5" style="stroke:currentColor;stroke-width:2.200;fill:none"/></svg>'
+};
 
-/* ---------- Simpanan ---------- */
-let save=null;try{save=JSON.parse(localStorage.getItem('eng3'))}catch(e){}
-save=save||{stars:0,ok:{1:0,2:0,3:0,4:0},tpr:0};
-const persist=()=>{try{localStorage.setItem('eng3',JSON.stringify(save))}catch(e){}};
-const got=()=>BD.filter(b=>b.f(save));
-function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3200)}
-function addStar(n,key){const before=got().length;save.stars+=n;if(key=='tpr')save.tpr++;else if(key)save.ok[key]++;persist();
- const st=$('#st');if(st)st.textContent=save.stars;
- const a=got();if(a.length>before)toast('Lencana baru! '+a[a.length-1].e+' '+a[a.length-1].n)}
+const ART = (() => {
+  const W = 320, H = 160, GY = 122;
+  const c = (x, y, r, f, o = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${o}/>`;
+  const e = (x, y, rx, ry, f, o = '') => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" ${o}/>`;
+  const r = (x, y, w, h, rx, f, o = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" ${o}/>`;
+  const p = (d, f, o = '') => `<path d="${d}" fill="${f}" ${o}/>`;
+  const l = (d, s, w, o = '') => `<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`;
+  const g = (x, y, s, inner, o = '') => `<g transform="translate(${x} ${y}) scale(${s})" ${o}>${inner}</g>`;
 
-/* ---------- Tampilan ---------- */
-let S={scr:'home',k:0,tab:'l',sel:null},G=null;
-function scene(pos,game){let h='<div class="scene"><div class="ob" style="left:30%;top:55%">🏠</div><div class="ob" style="left:75%;top:55%">🌳</div>';
- if(game)for(const k in POS)h+=`<button class="slot" data-a="slot" data-k="${k}" style="left:${POS[k][0]}%;top:${POS[k][1]}%" aria-label="Tempat ${k}"></button>`;
- const p=pos?POS[pos]:[90,88];
- return h+`<div class="cat" id="cat" style="left:${p[0]}%;top:${p[1]}%;z-index:${pos=='behind'?1:3}">🐱</div></div>`}
-const hear=t=>`<div class="row"><button class="go" data-a="say" data-t="${esc(t)}">🔊 Dengarkan</button><button data-a="say" data-t="${esc(t)}" data-r=".5">🐢 Dengarkan Pelan</button></div>`;
-function render(){
- const m=S.k?M[S.k-1]:null;let h='';
- const title=S.scr=='home'?'My English Adventure':S.scr=='badges'?'Lencana Saya':m.i;
- h+=`<header>${S.scr!='home'?'<button data-a="back" aria-label="Kembali">⬅️</button>':''}<h1>${title}</h1><button class="chip" data-a="badges" aria-label="Bintang dan lencana">⭐ <b id="st">${save.stars}</b></button></header>`;
- if(S.scr=='home'){
-  h+=`<div class="hero"><button class="mas" data-a="say" data-t="Hello! Let's learn English together!" aria-label="Dengar sapaan">🦉</button><div class="bub">Halo! Ayo belajar Bahasa Inggris. Pilih satu modul ya!</div></div><div class="mods">`;
-  M.forEach(x=>h+=`<button class="mc4" style="--c:${x.c}" data-a="mod" data-k="${x.k}"><span class="e">${x.e}</span><small>Modul ${x.k}</small><b>${x.t}</b><small>${x.i}</small></button>`);
-  h+='</div>';
- }else if(S.scr=='mod'){
-  h+=`<div class="tabs" style="--c:${m.c}"><button class="${S.tab=='l'?'on':''}" data-a="tab" data-t="l">📖 Belajar</button><button class="${S.tab=='p'?'on':''}" data-a="tab" data-t="p">🎮 Main</button></div>`;
-  if(S.tab=='l'){h+=`<p class="idn">Ketuk gambar untuk mendengar katanya.</p><div class="grid${S.k==4?' n':''}">`;let last;
-   m.items.forEach((it,i)=>{if(m.gl&&it.g!==last){h+=`</div><h3 class="gh">${m.gl[it.g]}</h3><div class="grid">`;last=it.g}
-    h+=`<button class="card" style="--c:${m.c}" data-a="sel" data-i="${i}"><span class="e">${it.e}</span>${S.k==4?'':`<span>${it.w}</span>`}</button>`});
-   h+='</div>'}
-  else{h+=`<div class="menu"><button class="big" data-a="start" data-t="listen">🎧 Tebak Suara<small>Dengar, lalu pilih yang tepat</small></button>`
-   +(S.k==3?'<button class="big" data-a="start" data-t="pos">🐱 Tantangan Posisi<small>Taruh kucing di tempat yang benar</small></button>':'')
-   +(S.k==4?'<button class="big" data-a="start" data-t="count">🧮 Hitung Cepat<small>Hitung balok, pilih angkanya</small></button>':'')
-   +'<p class="idn">Setiap 3 soal ada Kartu Misi Gerak 🏃</p></div>'}
- }else if(S.scr=='play'){h+=playHTML()}
- else{const a=got();h+='<div class="bd">'+BD.map(b=>`<div><div class="e ${a.includes(b)?'':'lock'}">${b.e}</div><b>${b.n}</b><small>${a.includes(b)?'Dapat! 🎉':b.d}</small></div>`).join('')+`</div><p class="en" style="text-align:center">⭐ ${save.stars} bintang</p>`}
- $('#app').innerHTML=h;
+  const DEFS = '<defs>' +
+    '<linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD3FF"/><stop offset="1" stop-color="#E4F6FF"/></linearGradient>' +
+    '<linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9E7A"/><stop offset="1" stop-color="#FFE9A8"/></linearGradient>' +
+    '<linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121C4A"/><stop offset="1" stop-color="#34459A"/></linearGradient>' +
+    '</defs>';
+
+  /* small things */
+  const sun = (x, y, R = 16) => {
+    let rays = '';
+    for (let i = 0; i < 12; i++) {
+      const a = i * Math.PI / 6;
+      rays += `<line x1="${(x + Math.cos(a) * (R + 4)).toFixed(1)}" y1="${(y + Math.sin(a) * (R + 4)).toFixed(1)}" x2="${(x + Math.cos(a) * (R + 10)).toFixed(1)}" y2="${(y + Math.sin(a) * (R + 10)).toFixed(1)}" stroke="#FFC107" stroke-width="3" stroke-linecap="round"/>`;
+    }
+    return rays + c(x, y, R, '#FFD43B') + c(x, y, R - 5, '#FFE066');
+  };
+  const cloud = (x, y, s = 1, f = '#fff') => g(x, y, s, e(0, 0, 24, 10, f) + c(-10, -6, 10, f) + c(6, -10, 13, f) + c(17, -2, 9, f));
+  const star = (x, y, R = 6, f = '#FFD43B') => {
+    let d = '';
+    for (let i = 0; i < 10; i++) {
+      const rr = i % 2 ? R * .45 : R, a = -Math.PI / 2 + i * Math.PI / 5;
+      d += (i ? 'L' : 'M') + (x + Math.cos(a) * rr).toFixed(1) + ' ' + (y + Math.sin(a) * rr).toFixed(1);
+    }
+    return p(d + 'Z', f);
+  };
+  const heart = (x, y, s = 1, f = '#FF5C7A') => g(x, y, s, p('M0 10 C-22 -6 -12 -22 0 -10 C12 -22 22 -6 0 10Z', f));
+  const moon = (x, y, R = 20) => g(x, y, R / 20, p('M4 -20 A20 20 0 1 0 4 20 A15 15 0 1 1 4 -20Z', '#FFE9A0'));
+  const stars = () => [[30, 24, 4], [72, 52, 3], [112, 18, 5], [205, 28, 4], [288, 22, 5], [262, 74, 3], [38, 92, 3], [300, 104, 4], [150, 44, 3], [236, 14, 3]]
+    .map(a => star(a[0], a[1], a[2] + 1, '#FFF3B0')).join('');
+  const tree = (x, y, s = 1, f = '#3FA34D') => g(x, y, s, r(-6, -40, 12, 40, 3, '#8B5A2B') + c(0, -56, 26, f) + c(-18, -44, 16, f) + c(18, -44, 16, f) + c(-8, -70, 14, '#58BD62'));
+  const house = (x, y, s = 1, o = {}) => {
+    const { wall = '#FFD9A0', roof = '#E2574C', open = false, win = '#BFE9FF' } = o;
+    return g(x, y, s,
+      r(-34, -48, 68, 48, 3, wall) + p('M-42 -46 L0 -84 L42 -46Z', roof) + r(16, -80, 9, 18, 2, '#B84A3F') +
+      (open ? r(-8, -30, 16, 30, 3, '#FFE9A8') + p('M-8 -30 L-15 -26 V2 L-8 0Z', '#8B5A2B') : r(-8, -30, 16, 30, 3, '#8B5A2B') + c(4, -14, 1.6, '#FFD43B')) +
+      r(-28, -38, 14, 14, 2, win, 'stroke="#fff" stroke-width="2"') + r(14, -38, 14, 14, 2, win, 'stroke="#fff" stroke-width="2"'));
+  };
+  const school = (x, y, s = 1) => g(x, y, s,
+    r(-60, -56, 120, 56, 3, '#FFB84D') + p('M-66 -54 L0 -92 L66 -54Z', '#E2574C') + r(-9, -34, 18, 34, 3, '#8B5A2B') +
+    r(-50, -44, 18, 16, 2, '#BFE9FF') + r(32, -44, 18, 16, 2, '#BFE9FF') + r(-26, -44, 14, 16, 2, '#BFE9FF') + r(12, -44, 14, 16, 2, '#BFE9FF') +
+    c(0, -66, 7, '#fff') + l('M0 -66 v-4 M0 -66 l3 2', '#444', 1.5) + l('M64 0 V-74', '#666', 2) + p('M64 -74 h20 l-5 6 5 6 h-20z', '#58CC02'));
+  const bus = (x, y, s = 1) => g(x, y, s,
+    r(-60, -50, 120, 44, 10, '#FFC72C') + r(-60, -22, 120, 5, 0, '#E5A800') +
+    r(-52, -44, 24, 19, 4, '#BFE9FF') + r(-24, -44, 24, 19, 4, '#BFE9FF') + r(4, -44, 24, 19, 4, '#BFE9FF') + r(32, -44, 22, 19, 4, '#9ED8F7') +
+    c(-38, -6, 10, '#3A3A3A') + c(-38, -6, 4, '#BBB') + c(34, -6, 10, '#3A3A3A') + c(34, -6, 4, '#BBB') + r(54, -22, 7, 7, 2, '#FFF3B0'));
+  const win = (x, y, w, h, glass = '#BFE9FF') => r(x - 3, y - 3, w + 6, h + 6, 5, '#fff') + r(x, y, w, h, 3, glass) + r(x + w / 2 - 1.5, y, 3, h, 0, '#fff') + r(x, y + h / 2 - 1.5, w, 3, 0, '#fff');
+  const table = (y, x1 = 30, w = 260) => r(x1, y, w, 10, 5, '#C98A4B') + r(x1 + 16, y + 10, 10, 150 - y, 3, '#A8703B') + r(x1 + w - 26, y + 10, 10, 150 - y, 3, '#A8703B');
+  const book = (x, y, s = 1) => g(x, y, s,
+    p('M-34 -2 L0 3 L34 -2 L34 1 L0 6 L-34 1Z', '#3DA5F4') + p('M0 0 L-32 -5 L-32 -28 L0 -23Z', '#fff', 'stroke="#D6E3EE" stroke-width="1"') + p('M0 0 L32 -5 L32 -28 L0 -23Z', '#F7FBFF', 'stroke="#D6E3EE" stroke-width="1"') +
+    l('M-26 -22 L-6 -18M-26 -16 L-6 -12M-26 -10 L-6 -7M6 -18 L26 -22M6 -12 L26 -16M6 -7 L26 -10', '#B7C6D3', 1.6));
+
+  /* backgrounds */
+  const outdoor = () => r(0, 0, W, H, 0, 'url(#gSky)') + cloud(70, 30, 1) + cloud(255, 44, .8) +
+    p(`M0 ${GY} Q80 ${GY - 10} 160 ${GY - 2} T320 ${GY - 4} V${H} H0Z`, '#7ED957') +
+    p(`M0 ${GY + 16} Q90 ${GY + 9} 180 ${GY + 15} T320 ${GY + 12} V${H} H0Z`, '#5BBE3D');
+  const room = (wall = '#FFF0D4', floor = '#E9C79A') => r(0, 0, W, H, 0, wall) + r(0, 114, W, 46, 0, floor) + r(0, 110, W, 6, 0, 'rgba(0,0,0,.12)');
+  const night = () => r(0, 0, W, H, 0, 'url(#gNight)') + stars();
+
+  /* people */
+  const person = (x, y, s, o = {}) => {
+    const { skin = '#F6C79C', hair = '#3B2A20', style = 'short', shirt = '#3DA5F4', pants = '#35508F', mood = 'smile',
+      al = [-16, -18], ar = [16, -18], bust = false, bow = false, pack = false } = o;
+    let out = '';
+    if (pack) out += r(-16, -41, 32, 29, 9, '#F25C54');
+    if (style === 'long') out += p('M-16 -52 a16 16 0 0 1 32 0 v24 q0 5 -5 5 h-22 q-5 0 -5 -5z', hair);
+    if (style === 'bob') out += p('M-16 -52 a16 16 0 0 1 32 0 v13 q0 5 -5 5 h-22 q-5 0 -5 -5z', hair);
+    if (style === 'bun') out += c(0, -72, 6.5, hair);
+    if (!bust) out += r(-9, -15, 7.5, 14, 3, pants) + r(1.5, -15, 7.5, 14, 3, pants) + e(-6, -0.5, 6.5, 3.2, '#3A3532') + e(6, -0.5, 6.5, 3.2, '#3A3532');
+    out += r(-13, -41, 26, 29, 9, shirt);
+    const arm = (a, sx) => l(`M${sx} -35 L${a[0]} ${a[1]}`, shirt, 7.5) + c(a[0], a[1], 4.2, skin);
+    out += arm(al, -12) + arm(ar, 12);
+    out += c(0, -52, 14, skin) + p('M-14.5 -52 C-14 -71 14 -71 14.5 -52 C9 -60 -9 -60 -14.5 -52Z', hair);
+    out += mood === 'sleep' ? l('M-8 -52 q2.500 2.800 5 0M3 -52 q2.500 2.800 5 0', '#2B2B2B', 1.5) : c(-5.5, -52, 1.9, '#2B2B2B') + c(5.5, -52, 1.9, '#2B2B2B');
+    out += mood === 'big' ? p('M-5.500 -47 Q0 -37.500 5.500 -47Z', '#C0392B') + e(0, -42.200, 2.600, 1.400, '#FF8A8A')
+      : mood === 'yawn' ? e(0, -43, 3, 4, '#C0392B') : l('M-4 -46.500 Q0 -42.500 4 -46.500', '#8B3A3A', 1.6);
+    out += c(-9.5, -47, 2.6, '#FF9AA2', 'opacity=".55"') + c(9.5, -47, 2.6, '#FF9AA2', 'opacity=".55"');
+    if (bow) out += p('M10 -67 l-8 -5 v10z M10 -67 l8 -5 v10z', '#FF5C93') + c(10, -67, 2.4, '#FF3D7F');
+    return g(x, y, s, out);
+  };
+  const DAD = { shirt: '#3DA5F4', pants: '#35508F', hair: '#2B1B12' };
+  const MOM = { style: 'bun', shirt: '#F06292', pants: '#8E4F8E', hair: '#2B1B12', skin: '#F2BE92' };
+  const SIS = { style: 'bob', shirt: '#A78BFA', pants: '#5E4BA8', bow: true, hair: '#2B1B12' };
+  const ME = { shirt: '#58CC02', pants: '#35508F', hair: '#3B2A20' };
+  const UP = { al: [-26, -56], ar: [26, -56], mood: 'big' };
+
+  /* animals */
+  const elephant = (x, y, s = 1) => g(x, y, s,
+    r(-36, -24, 16, 24, 6, '#8793A1') + r(-12, -24, 16, 24, 6, '#8793A1') + r(14, -24, 16, 24, 6, '#9AA7B5') + r(32, -24, 14, 24, 6, '#9AA7B5') +
+    e(6, -42, 47, 33, '#9AA7B5') + l('M50 -48 q10 4 8 18', '#8793A1', 3.5) +
+    c(-42, -52, 25, '#9AA7B5') + e(-30, -50, 14, 18, '#B9C4D0') + e(-30, -50, 8, 12, '#E8AEB8') +
+    p('M-60 -50 C-78 -46 -82 -22 -74 -8 C-72 -3 -63 -3 -63 -9 C-67 -20 -63 -34 -53 -40Z', '#9AA7B5') +
+    p('M-57 -38 q-11 6 -5 15 q2 -9 9 -11Z', '#fff') + c(-46, -58, 3, '#222') + c(-45, -59, 1, '#fff'));
+  const monkey = (x, y, s = 1, mode = 'down') => g(x, y, s,
+    l('M20 -14 q28 -4 26 -30 q-2 -12 -12 -8', '#8B5E3C', 6) +
+    e(0, -22, 20, 22, '#8B5E3C') + e(0, -18, 12, 14, '#F1D3A5') + r(-20, -6, 14, 8, 4, '#8B5E3C') + r(6, -6, 14, 8, 4, '#8B5E3C') +
+    l('M-17 -32 L-21 -12', '#8B5E3C', 7) +
+    (mode === 'eat' ? l('M17 -32 Q26 -34 20 -46', '#8B5E3C', 7) : l('M17 -32 L21 -12', '#8B5E3C', 7)) +
+    c(-22, -50, 8, '#8B5E3C') + c(22, -50, 8, '#8B5E3C') + c(-22, -50, 4.5, '#F1D3A5') + c(22, -50, 4.5, '#F1D3A5') +
+    c(0, -48, 19, '#8B5E3C') + e(0, -44, 13, 11, '#F1D3A5') + c(-6, -48, 2.3, '#222') + c(6, -48, 2.3, '#222') +
+    e(0, -43, 2.2, 1.5, '#7A4B2E') + (mode === 'eat' ? e(0, -38.500, 3.500, 2.500, '#C0392B') : l('M-5 -39 q5 5 10 0', '#7A4B2E', 1.8)) +
+    (mode === 'eat' ? c(20, -46, 5, '#8B5E3C') : ''));
+  const banana = (x, y, s = 1, rot = 0) => g(x, y, s, p('M-14 0 Q0 10 16 -8 Q20 -14 15 -14 Q4 2 -12 -6 Q-17 -4 -14 0Z', '#FFD43B', 'stroke="#C99700" stroke-width="1.2"') + c(16, -12, 2, '#7A5A00'), `transform-origin="0 0"`).replace('scale(' + s + ')', 'rotate(' + rot + ') scale(' + s + ')');
+  const lion = (x, y, s = 1, roar = false) => {
+    let mane = '';
+    for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; mane += c((Math.cos(a) * 25).toFixed(1), (-52 + Math.sin(a) * 25).toFixed(1), 10, '#D9822B'); }
+    return g(x, y, s,
+      l('M26 -20 q18 -2 16 -20', '#E39A2D', 4) + c(42, -40, 4.5, '#B5651D') +
+      e(0, -24, 28, 22, '#F2B84B') + r(-22, -14, 13, 16, 5, '#F2B84B') + r(9, -14, 13, 16, 5, '#F2B84B') +
+      c(-17, -74, 7, '#D9822B') + c(17, -74, 7, '#D9822B') + mane + c(0, -52, 25, '#D9822B') +
+      c(0, -50, 18, '#FFD27A') + c(-16, -72, 4, '#FFD27A') + c(16, -72, 4, '#FFD27A') +
+      c(-6.5, -55, 2.4, '#222') + c(6.5, -55, 2.4, '#222') + p('M-3.500 -50 h7 l-3.500 4.500z', '#7A3E1D') +
+      (roar ? p('M-10 -44 Q0 -20 10 -44Z', '#8E1F2B') + e(0, -35, 5, 3.500, '#FF7A8A') : l('M-7 -43 q3.500 4.500 7 0 q3.500 4.500 7 0', '#7A3E1D', 1.7)) +
+      c(-12, -47, 3, '#FF9A6B', 'opacity=".5"') + c(12, -47, 3, '#FF9A6B', 'opacity=".5"'));
+  };
+  const bird = (x, y, s = 1, fly = false) => g(x, y, s,
+    p('M16 -16 L40 -24 L36 -10Z', '#2F7FD6') + e(0, -16, 21, 15, '#4DA3FF') + e(-3, -10, 13, 8, '#CFE8FF') +
+    c(-16, -29, 11.5, '#4DA3FF') + p('M-26 -32 L-39 -27 L-26 -23Z', '#FFA630') + c(-19, -31, 2.8, '#fff') + c(-19.6, -31, 1.4, '#222') +
+    (fly ? p('M-2 -22 C-10 -54 18 -58 28 -42 C16 -44 8 -36 10 -22Z', '#2F7FD6') : p('M-6 -19 C0 -8 16 -8 21 -21 C12 -15 2 -17 -6 -19Z', '#2F7FD6')) +
+    (fly ? '' : l('M-4 -2 v7 M6 -2 v7', '#FFA630', 2.2)));
+  const branch = (x1, x2, y) => l(`M${x1} ${y} H${x2}`, '#8B5A2B', 8) + c(x1 + 30, y - 6, 9, '#58BD62') + c(x2 - 30, y - 6, 9, '#58BD62') + c(x2 - 44, y - 10, 7, '#3FA34D');
+  const roarArcs = (cx, cy) => [1, -1].map(k => [0, 1, 2].map(i => l(`M${cx + k * (34 + i * 10)} ${cy - 10 - i * 4} q${k * 9} ${10 + i * 4} 0 ${20 + i * 8}`, '#E4572E', 3)).join('')).join('');
+
+  /* scenes */
+  const SC = {
+    f_family: () => room() + win(24, 22, 52, 44) + person(76, 138, 1.1, DAD) + person(126, 138, 1, MOM) + person(180, 138, .8, SIS) + person(228, 138, .74, ME) + heart(276, 40, .8) + heart(40, 100, .5),
+    f_father: () => room() + win(30, 20, 56, 46) + person(170, 142, 1.5, DAD),
+    f_tall: () => room() + person(130, 142, 1.5, DAD) +
+      l('M196 48 H236', '#E4572E', 2, 'stroke-dasharray="5 4"') + l('M216 52 V136', '#E4572E', 3) + p('M216 44 l-7 10 h14z', '#E4572E') + p('M216 142 l-7 -10 h14z', '#E4572E') + l('M196 142 H236', '#E4572E', 2),
+    f_mother: () => room() + win(240, 20, 56, 46) + person(150, 142, 1.5, MOM),
+    f_kind: () => room() + person(120, 142, 1.5, { ...MOM, mood: 'big' }) + heart(212, 56, 1.4) + heart(246, 96, .8) + heart(196, 100, .55, '#FF8FB1') + star(262, 52, 7),
+    f_sister: () => room() + win(30, 20, 56, 46) + person(170, 142, 1.5, SIS),
+    f_happy: () => room() + person(160, 142, 1.5, { ...SIS, ...UP }) + star(80, 40, 8) + star(250, 50, 7, '#FF8FB1') + star(60, 98, 5, '#7ED957') + c(260, 100, 4, '#3DA5F4') + c(96, 78, 3.5, '#FFA630') + c(236, 30, 4, '#A78BFA'),
+    f_me: () => room() + person(160, 142, 1.5, { ...ME, ar: [4, -29] }) + p('M160 12 h-12 l12 18 l12 -18z', '#FFD43B') + win(36, 22, 52, 44),
+    f_happy2: () => room() + person(160, 142, 1.5, { ...ME, ...UP }) + star(80, 40, 8) + star(250, 50, 7, '#FF8FB1') + c(70, 100, 4, '#3DA5F4') + c(258, 98, 3.5, '#FFA630') + c(100, 22, 4, '#A78BFA') + c(236, 26, 3, '#7ED957'),
+    f_love: () => room() + heart(160, 76, 4.2, '#FFC9D3') + person(100, 138, 1, DAD) + person(150, 138, .95, MOM) + person(196, 138, .78, SIS) + person(236, 138, .72, ME) + heart(60, 40, .7) + heart(272, 36, .6, '#FF8FB1'),
+
+    d_morning: () => r(0, 0, W, H, 0, 'url(#gDawn)') + sun(160, 96, 26) + cloud(60, 38, 1, '#FFD8CC') + cloud(262, 56, .8, '#FFD8CC') +
+      l('M236 30 q5 -6 10 0 q5 -6 10 0', '#6B4B3A', 2) + p('M0 102 Q60 84 120 102 T240 100 T320 102 V160 H0Z', '#7ACB6B') + p('M0 126 Q80 108 160 126 T320 122 V160 H0Z', '#58B947') + house(256, 124, .8),
+    d_wake: () => room('#FFE6EE') + win(30, 22, 62, 50, '#FFE9A8') + c(61, 47, 14, '#FFD43B') +
+      r(78, 96, 194, 34, 6, '#B9743B') + r(70, 66, 12, 66, 4, '#9C5F2D') + r(84, 82, 180, 24, 8, '#fff') + e(112, 82, 26, 10, '#DDEBFF') +
+      person(120, 102, 1, { bust: true, mood: 'yawn', al: [-26, -56], ar: [26, -56], shirt: '#FFB84D' }) +
+      r(108, 90, 160, 34, 9, '#58A6F2') + r(108, 100, 160, 5, 0, '#3B8BD8'),
+    d_teeth: () => r(0, 0, W, H, 0, '#CFF3FF') + c(50, 40, 9, '#fff', 'opacity=".7"') + c(270, 100, 12, '#fff', 'opacity=".7"') + c(250, 30, 6, '#fff', 'opacity=".7"') + c(80, 120, 7, '#fff', 'opacity=".7"') +
+      g(130, 140, 1.45, p('M-26 -64 C-26 -92 -6 -94 0 -84 C6 -94 26 -92 26 -64 C26 -40 22 -10 12 -10 C6 -10 6 -34 0 -34 C-6 -34 -6 -10 -12 -10 C-22 -10 -26 -40 -26 -64Z', '#fff', 'stroke="#B7D7E8" stroke-width="2"') +
+        c(-9, -64, 2.6, '#2B2B2B') + c(9, -64, 2.6, '#2B2B2B') + p('M-8 -56 Q0 -46 8 -56Z', '#C0392B') + c(-15, -57, 3.4, '#FF9AA2', 'opacity=".6"') + c(15, -57, 3.4, '#FF9AA2', 'opacity=".6"')) +
+      g(236, 92, 1, l('M-40 30 L30 -26', '#3DA5F4', 9) + r(26, -38, 26, 12, 4, '#fff', 'transform="rotate(-38 38 -32)"') + c(52, -52, 5, '#fff', 'stroke="#BEE3F5" stroke-width="2"') + c(64, -40, 4, '#fff', 'stroke="#BEE3F5" stroke-width="2"')) +
+      star(210, 36, 7) + star(60, 80, 6, '#fff') + star(280, 60, 5, '#fff'),
+    d_bath: () => r(0, 0, W, H, 0, '#D9F2FF') + l('M0 40 H320M0 80 H320M60 0 V110M130 0 V110M200 0 V110M270 0 V110', '#BFE3F5', 2) +
+      person(160, 104, 1.05, { bust: true, mood: 'big', al: [-24, -48], ar: [24, -48], shirt: '#F6C79C' }) +
+      c(152, 36, 7, '#fff') + c(166, 32, 8, '#fff') + c(160, 40, 6, '#fff') +
+      p('M56 92 H264 V108 Q264 144 228 144 H92 Q56 144 56 108Z', '#fff', 'stroke="#BFD6E6" stroke-width="3"') + r(48, 84, 224, 12, 6, '#E6EEF5') +
+      c(88, 80, 8, '#fff', 'stroke="#9ED8F7" stroke-width="2"') + c(104, 72, 6, '#fff', 'stroke="#9ED8F7" stroke-width="2"') + c(232, 76, 7, '#fff', 'stroke="#9ED8F7" stroke-width="2"') + c(246, 66, 5, '#fff', 'stroke="#9ED8F7" stroke-width="2"') +
+      g(212, 90, 1, c(0, 0, 11, '#FFD43B') + c(-2, -12, 8, '#FFD43B') + p('M-10 -13 l-8 3 l8 3z', '#FF9800') + c(-4, -14, 1.800, '#222')),
+    d_breakfast: () => room() + win(40, 20, 56, 46) + table(100) +
+      e(150, 98, 42, 9, '#fff', 'stroke="#DCE6EE" stroke-width="2"') + p('M130 94 q3 -11 17 -9 q12 -2 14 8 q-2 8 -15 8 q-15 2 -16 -7Z', '#fff', 'stroke="#E6EDF3" stroke-width="1"') + c(146, 91, 6, '#FFB300') +
+      r(166, 84, 18, 16, 4, '#E8B96A') + r(172, 80, 18, 16, 4, '#F2C97D') +
+      p('M220 66 H246 L243 100 H223Z', '#EAF6FF', 'stroke="#9CC7E6" stroke-width="2"') + p('M221.500 82 H244.500 L243 100 H223Z', '#fff') + l('M238 52 L232 78', '#E4572E', 3),
+    d_school: () => outdoor() + school(222, 128, .95) + person(90, 140, 1.25, { ...ME, pack: true, ar: [27, -52], mood: 'big' }),
+    d_afternoon: () => outdoor() + sun(256, 36, 20) + tree(64, 132, 1.15) + tree(180, 130, .8, '#2E9248') +
+      [[120, 134, '#FF5C93'], [140, 140, '#FFD43B'], [206, 140, '#fff'], [236, 134, '#FF8A3D'], [292, 140, '#FF5C93']].map(a => c(a[0], a[1], 3.5, a[2])).join(''),
+    d_home: () => outdoor() + p('M215 126 L196 160 H270 L232 126Z', '#E9C79A') + house(236, 126, 1.4, { open: true }) + person(110, 142, 1.25, { ...ME, pack: true, ar: [27, -52], mood: 'big' }),
+    d_lunch: () => room() + win(240, 20, 52, 44) + table(104) +
+      e(110, 82, 28, 14, '#fff') + p('M82 84 H138 Q136 106 110 106 Q84 106 82 84Z', '#FF8A65') + e(190, 102, 36, 7, '#fff', 'stroke="#DCE6EE" stroke-width="2"') +
+      g(190, 94, 1, e(0, 0, 15, 10, '#C77B30', 'transform="rotate(-20)"') + r(12, -10, 18, 6, 3, '#fff', 'transform="rotate(-20)"') + c(30, -16, 3.6, '#fff') + c(36, -10, 3.6, '#fff')) +
+      p('M236 72 H262 L259 104 H239Z', '#EAF6FF', 'stroke="#9CC7E6" stroke-width="2"') + p('M237.500 86 H260.500 L259 104 H239Z', '#8FD3FF'),
+    d_homework: () => room() + win(236, 20, 52, 44) + person(96, 106, 1.05, { ...ME, bust: true, al: [-8, -6], ar: [14, -6] }) +
+      table(100, 40, 240) + book(160, 100, 1) + l('M212 98 L238 86', '#FFC72C', 5) + c(210, 99, 3, '#FF8FB1') + l('M268 100 V70 L284 52', '#666', 3) + p('M274 44 L300 52 L290 66 Z', '#FFB84D'),
+    d_night: () => night() + moon(248, 44, 22) + p(`M0 ${GY + 4} Q80 ${GY - 6} 160 ${GY + 2} T320 ${GY} V${H} H0Z`, '#1B2A5A') +
+      house(120, 134, 1.45, { wall: '#3C4A7A', roof: '#2A3566', win: '#FFE08A' }) ,
+    d_read: () => room() + r(18, 28, 78, 88, 3, '#B9743B') + r(24, 34, 66, 24, 2, '#8D5628') + r(24, 62, 66, 24, 2, '#8D5628') + r(24, 90, 66, 20, 2, '#8D5628') +
+      [[28, 36, '#E4572E'], [38, 38, '#3DA5F4'], [48, 35, '#FFC72C'], [58, 37, '#58CC02'], [68, 36, '#A78BFA'], [78, 38, '#FF8FB1'], [30, 64, '#3DA5F4'], [42, 66, '#FFC72C'], [54, 63, '#E4572E'], [66, 65, '#58CC02'], [78, 66, '#A78BFA']]
+        .map(a => r(a[0], a[1] + (a[1] < 50 ? 0 : 0), 9, a[1] < 50 ? 20 : 20, 1, a[2])).join('') +
+      person(190, 142, 1.4, { ...ME, al: [-8, -27], ar: [8, -27] }) + book(190, 106, .8) +
+      l('M276 132 V56', '#777', 4) + p('M262 56 L290 56 L284 36 L268 36Z', '#FFB84D') + e(276, 134, 14, 4, '#777'),
+    d_sleep: () => r(0, 0, W, H, 0, '#2B3A6E') + r(0, 114, W, 46, 0, '#3A2F5A') + win(30, 22, 62, 50, '#14204D') + moon(61, 47, 14) + star(80, 34, 4, '#FFF3B0') +
+      r(78, 96, 194, 34, 6, '#B9743B') + r(70, 66, 12, 66, 4, '#9C5F2D') + r(84, 82, 180, 24, 8, '#E9EEF8') + e(118, 84, 28, 11, '#C9D6F2') +
+      c(118, 78, 15, '#F6C79C') + p('M103 78 C103 56 133 56 133 78 C127 70 109 70 103 78Z', '#3B2A20') +
+      l('M110 80 q3 3 6 0M122 80 q3 3 6 0', '#2B2B2B', 1.6) + l('M115 87 q3 2 6 0', '#8B3A3A', 1.5) + c(108, 85, 3, '#FF9AA2', 'opacity=".5"') + c(128, 85, 3, '#FF9AA2', 'opacity=".5"') +
+      r(104, 90, 168, 34, 10, '#7E6CD8') + r(104, 102, 168, 5, 0, '#6354C0') +
+      '<text x="156" y="62" font-family="sans-serif" font-weight="900" font-size="22" fill="#fff">Z</text><text x="176" y="44" font-family="sans-serif" font-weight="900" font-size="17" fill="#fff" opacity=".85">Z</text><text x="192" y="30" font-family="sans-serif" font-weight="900" font-size="13" fill="#fff" opacity=".7">Z</text>',
+    d_goodnight: () => night() + c(160, 82, 46, '#FFE9A0') + c(136, 66, 8, '#F5D77A') + c(190, 100, 10, '#F5D77A') + c(182, 56, 5, '#F5D77A') +
+      l('M132 80 q6 6 12 0M174 80 q6 6 12 0', '#5A4A1A', 2.4) + c(128, 94, 6, '#FFB3A0', 'opacity=".7"') + c(192, 94, 6, '#FFB3A0', 'opacity=".7"') + l('M150 98 q10 8 20 0', '#5A4A1A', 2.4) +
+      star(70, 60, 8) + star(256, 50, 9) + star(250, 118, 6, '#FFF3B0') + star(60, 120, 5, '#FFF3B0') +
+      '<text x="222" y="50" font-family="sans-serif" font-weight="900" font-size="20" fill="#fff" opacity=".9">z</text>',
+
+    /* learn pack: things at home */
+    h_door: () => room('#E8F4FF') + r(106, 8, 108, 118, 4, '#8D5628') + r(113, 15, 94, 111, 3, '#C98A4B') +
+      r(123, 25, 33, 38, 3, '#B9743B') + r(164, 25, 33, 38, 3, '#B9743B') + r(123, 71, 33, 47, 3, '#B9743B') + r(164, 71, 33, 47, 3, '#B9743B') +
+      c(192, 74, 6, '#FFD43B') + e(160, 130, 52, 6, '#E4572E'),
+    h_chair: () => room('#FFF0D4') + e(160, 132, 58, 6, 'rgba(0,0,0,.14)') + r(122, 22, 10, 56, 3, '#C97A22') + r(188, 22, 10, 56, 3, '#C97A22') +
+      r(120, 22, 80, 28, 7, '#F0A04B') + r(124, 28, 72, 4, 2, '#FFC47A') + r(112, 74, 96, 15, 6, '#F0A04B') + r(118, 89, 11, 42, 3, '#C97A22') + r(191, 89, 11, 42, 3, '#C97A22'),
+    h_bed: () => room('#EFE9FF', '#D9C9A8') + win(30, 20, 54, 44) + r(62, 74, 200, 40, 6, '#B9743B') + r(54, 40, 14, 90, 4, '#9C5F2D') + r(254, 68, 12, 62, 4, '#9C5F2D') +
+      r(68, 62, 188, 24, 9, '#fff') + e(104, 60, 28, 11, '#DDEBFF') + r(122, 68, 134, 26, 9, '#7E6CD8') + r(122, 80, 134, 5, 0, '#6354C0') + star(220, 76, 5, '#FFF3B0'),
+    h_lamp: () => room('#FFF0D4') + c(160, 52, 62, '#FFF3B0', 'opacity=".45"') + e(160, 126, 28, 6, '#8D5628') + r(156, 66, 8, 60, 3, '#C98A4B') +
+      p('M124 68 L142 24 H178 L196 68Z', '#FFD43B', 'stroke="#E0B800" stroke-width="2"') + e(160, 68, 36, 6, '#FFC72C'),
+    h_ball: () => room('#E8F7E0', '#CDE9B0') + e(160, 126, 38, 6, 'rgba(0,0,0,.16)') + c(160, 84, 38, '#E4572E') +
+      p('M126 70 Q160 40 194 70 Q160 56 126 70Z', '#fff') + p('M122 96 Q160 76 198 96 Q160 90 122 96Z', '#FFC72C') + p('M150 46 Q166 62 164 84 Q158 64 150 46Z', '#3DA5F4') + c(146, 66, 7, '#fff', 'opacity=".45"'),
+    h_spoon: () => room('#FFF0D4') + table(104) + e(160, 102, 74, 8, '#fff', 'stroke="#DCE6EE" stroke-width="2"') +
+      g(160, 98, 1.2, '<g transform="rotate(-28)">' + r(-5, -6, 10, 70, 5, '#B8C4CF') + e(0, -34, 17, 26, '#DDE5EC', 'stroke="#B8C4CF" stroke-width="2"') + e(-5, -40, 4, 9, '#fff', 'opacity=".7"') + '</g>'),
+    h_water: () => room('#E8F4FF') + table(106) + p('M128 30 H192 L184 106 H136Z', '#EAF6FF', 'stroke="#9CC7E6" stroke-width="3"') +
+      p('M131 54 H189 L184 106 H136Z', '#6EC6FF') + p('M131 54 H189', 'none', 'stroke="#BEE6FF" stroke-width="3"') + c(152, 80, 4, '#fff', 'opacity=".7"') + c(168, 90, 3, '#fff', 'opacity=".7"') + c(160, 70, 2.600, '#fff', 'opacity=".7"') +
+      p('M240 44 q9 14 0 22 q-9 -8 0 -22Z', '#6EC6FF') + p('M262 70 q7 11 0 17 q-7 -6 0 -17Z', '#8FD3FF') + p('M62 56 q7 11 0 17 q-7 -6 0 -17Z', '#8FD3FF'),
+    h_milk: () => room('#FFF0D4') + table(106) + r(100, 42, 54, 64, 4, '#fff', 'stroke="#C9D6E2" stroke-width="2"') + p('M100 42 L127 22 L154 42Z', '#E8F0F7', 'stroke="#C9D6E2" stroke-width="2"') +
+      r(108, 56, 38, 30, 5, '#58A6F2') + c(127, 70, 9, '#fff') + c(123, 67, 2.500, '#222') + c(131, 73, 2.500, '#222') +
+      p('M186 64 H232 L227 106 H191Z', '#F4FAFF', 'stroke="#C9D6E2" stroke-width="3"') + p('M188 74 H230 L227 106 H191Z', '#fff'),
+
+    /* learn pack: greetings */
+    g_hello: () => outdoor() + sun(264, 34, 15) + person(160, 142, 1.5, { ...ME, ar: [28, -64], mood: 'big' }) +
+      l('M200 38 q9 -9 18 0M206 26 q13 -12 26 0', '#FFA630', 3) + heart(100, 56, .7),
+    g_bye: () => outdoor() + house(248, 126, 1.3) + person(108, 142, 1.4, { ...ME, pack: true, ar: [28, -64], mood: 'big' }) +
+      l('M148 36 q9 -9 18 0M154 24 q13 -12 26 0', '#FFA630', 3),
+    g_thanks: () => room() + win(240, 18, 52, 44) + person(88, 142, 1.4, { ...MOM, ar: [34, -38] }) +
+      p('M122 78 H146 L143 104 H125Z', '#F4FAFF', 'stroke="#C9D6E2" stroke-width="2"') + p('M123.500 86 H144.500 L143 104 H125Z', '#fff') +
+      person(230, 142, 1.2, { ...ME, al: [-30, -40], mood: 'big' }) + heart(172, 40, 1.3) + star(120, 36, 6) + star(268, 80, 5, '#FF8FB1'),
+    c_ask: () => room() + win(26, 18, 52, 44) + person(100, 142, 1.6, { ...MOM, ar: [30, -48] }) +
+      r(160, 22, 134, 56, 18, '#fff', 'stroke="#CFE0EC" stroke-width="3"') + p('M176 76 l-16 20 l30 -14z', '#fff') + c(206, 50, 6, '#9AA7B5') + c(228, 50, 6, '#9AA7B5') + c(250, 50, 6, '#9AA7B5'),
+    c_happy: () => room() + win(26, 18, 52, 44) + person(100, 142, 1.6, { ...MOM, ...UP }) +
+      r(170, 30, 120, 52, 18, '#fff', 'stroke="#CFE0EC" stroke-width="3"') + heart(230, 52, 1.3) + star(176, 108, 8) + star(280, 104, 7, '#FF8FB1') + star(230, 112, 5, '#7ED957'),
+
+    z_go: () => outdoor() + tree(40, 132, 1) + tree(292, 132, .9) +
+      g(268, 92, 1, r(-3, 0, 6, 42, 2, '#8B5A2B') + r(-32, -30, 64, 34, 7, '#3FA34D') + '<text x="0" y="-5" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="22" fill="#fff">ZOO</text>') +
+      bus(140, 134, 1.4) + [-40, -12, 16].map(a => g(140 + a * 1.4, 134 - 33 * 1.4, 1.4, c(0, 0, 6, '#F6C79C') + p('M-6 0 a6 6 0 0 1 12 0z', '#3B2A20'))).join(''),
+    z_elephant: () => outdoor() + tree(46, 132, 1) + elephant(196, 140, 1),
+    z_big: () => outdoor() + elephant(214, 146, 1.22) + person(60, 142, .85, { ...ME, mood: 'big', ar: [26, -52] }),
+    z_monkey: () => outdoor() + tree(250, 140, 1.7) + branch(100, 250, 94) + monkey(160, 90, 1.15),
+    z_banana: () => outdoor() + tree(250, 140, 1.7) + branch(100, 250, 94) + monkey(160, 90, 1.15, 'eat') + banana(193, 52, 1, -30) +
+      g(236, 78, 1, banana(0, 0, 1, 60) + banana(8, 6, 1, 80)),
+    z_lion: () => outdoor() + sun(264, 36, 16) + lion(160, 142, 1.35),
+    z_roar: () => outdoor() + lion(160, 142, 1.35, true) + roarArcs(160, 78),
+    z_bird: () => outdoor() + branch(60, 270, 108) + bird(170, 108, 1.7),
+    z_fly: () => outdoor() + cloud(250, 90, 1.1) + cloud(60, 90, .9) + l('M248 62 H290M256 74 H300M244 50 H276', '#fff', 3, 'opacity=".9"') + bird(160, 90, 1.8, true),
+    z_like: () => outdoor() + monkey(60, 140, .8) + elephant(268, 142, .52) + person(160, 142, 1.4, { ...ME, ...UP }) + heart(160, 28, 1.3) + star(104, 40, 7) + star(222, 44, 6, '#FF8FB1')
+  };
+
+  const svg = id => `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${DEFS}${SC[id] ? SC[id]() : ''}</svg>`;
+  return { svg, ids: Object.keys(SC) };
+})();
+
+/* ---------- stories ---------- */
+const STORIES = [
+  { id: 'family', scene: 'f_family', cls: '', title: 'My Family', paras: [
+    { t: 'This is my family.', p: ['f_family'] },
+    { t: 'This is my father. He is tall.', p: ['f_father', 'f_tall'] },
+    { t: 'This is my mother. She is kind.', p: ['f_mother', 'f_kind'] },
+    { t: 'This is my sister. She is happy.', p: ['f_sister', 'f_happy'] },
+    { t: 'This is me. I am happy too.', p: ['f_me', 'f_happy2'] },
+    { t: 'I love my family!', p: ['f_love'] }
+  ]},
+  { id: 'day', scene: 'd_wake', cls: 'c2', title: 'My Day', paras: [
+    { t: 'Morning', h: true, p: ['d_morning'] },
+    { t: 'I wake up. I brush my teeth. I take a bath.', p: ['d_wake', 'd_teeth', 'd_bath'] },
+    { t: 'I eat breakfast. I go to school.', p: ['d_breakfast', 'd_school'] },
+    { t: 'Afternoon', h: true, p: ['d_afternoon'] },
+    { t: 'I come home. I eat lunch. I do my homework.', p: ['d_home', 'd_lunch', 'd_homework'] },
+    { t: 'Night', h: true, p: ['d_night'] },
+    { t: 'I read a book. I go to bed. Good night!', p: ['d_read', 'd_sleep', 'd_goodnight'] }
+  ]},
+  { id: 'zoo', scene: 'z_lion', cls: 'c3', title: 'At the Zoo', paras: [
+    { t: 'I go to the zoo.', p: ['z_go'] },
+    { t: 'I see an elephant. The elephant is big.', p: ['z_elephant', 'z_big'] },
+    { t: 'I see a monkey. The monkey eats a banana.', p: ['z_monkey', 'z_banana'] },
+    { t: 'I see a lion. The lion says roar!', p: ['z_lion', 'z_roar'] },
+    { t: 'I see a bird. The bird can fly.', p: ['z_bird', 'z_fly'] },
+    { t: 'I like the zoo!', p: ['z_like'] }
+  ]}
+];
+
+/* Indonesian translation per paragraph (same order as paras) */
+const TRS = {
+  family: ['Ini keluargaku.', 'Ini ayahku. Dia tinggi.', 'Ini ibuku. Dia baik hati.', 'Ini saudara perempuanku. Dia senang.', 'Ini aku. Aku juga senang.', 'Aku sayang keluargaku!'],
+  day: ['Pagi', 'Aku bangun. Aku menyikat gigi. Aku mandi.', 'Aku sarapan. Aku pergi ke sekolah.', 'Siang', 'Aku pulang. Aku makan siang. Aku mengerjakan PR.', 'Malam', 'Aku membaca buku. Aku pergi tidur. Selamat malam!'],
+  zoo: ['Aku pergi ke kebun binatang.', 'Aku melihat seekor gajah. Gajah itu besar.', 'Aku melihat seekor monyet. Monyet itu makan pisang.', 'Aku melihat seekor singa. Singa itu berkata raaar!', 'Aku melihat seekor burung. Burung itu bisa terbang.', 'Aku suka kebun binatang!']
+};
+
+/* Quiz after each story: o = options, a = index of the right answer */
+const QUIZ = {
+  family: [
+    { q: 'Who is tall?', id: 'Siapa yang tinggi?', pic: 'f_tall', o: ['My father', 'My mother', 'My sister'], a: 0 },
+    { q: 'Who is kind?', id: 'Siapa yang baik hati?', pic: 'f_kind', o: ['My mother', 'My father', 'My sister'], a: 0 },
+    { q: 'Who is happy?', id: 'Siapa yang senang?', pic: 'f_happy', o: ['My father', 'My sister', 'My mother'], a: 1 },
+    { q: 'I love my ...', id: 'Aku sayang ... ku', pic: 'f_love', o: ['family', 'school', 'zoo'], a: 0 }
+  ],
+  day: [
+    { q: 'What do I do in the morning?', id: 'Apa yang aku lakukan di pagi hari?', pic: 'd_wake', o: ['I wake up.', 'I go to bed.', 'I read a book.'], a: 0 },
+    { q: 'Where do I go after breakfast?', id: 'Ke mana aku pergi setelah sarapan?', pic: 'd_school', o: ['To the zoo', 'To school', 'To bed'], a: 1 },
+    { q: 'What do I do at home?', id: 'Apa yang aku lakukan di rumah?', pic: 'd_homework', o: ['I do my homework.', 'I brush my teeth.', 'I go to school.'], a: 0 },
+    { q: 'What do I do at night?', id: 'Apa yang aku lakukan di malam hari?', pic: 'd_sleep', o: ['I eat breakfast.', 'I go to bed.', 'I go to school.'], a: 1 }
+  ],
+  zoo: [
+    { q: 'Which animal is big?', id: 'Hewan mana yang besar?', pic: 'z_big', o: ['The elephant', 'The monkey', 'The bird'], a: 0 },
+    { q: 'What does the monkey eat?', id: 'Apa yang dimakan monyet?', pic: 'z_banana', o: ['A book', 'A banana', 'A bus'], a: 1 },
+    { q: 'What does the lion say?', id: 'Singa berkata apa?', pic: 'z_roar', o: ['Roar!', 'Moo!', 'Meow!'], a: 0 },
+    { q: 'Which animal can fly?', id: 'Hewan mana yang bisa terbang?', pic: 'z_fly', o: ['The lion', 'The elephant', 'The bird'], a: 2 }
+  ]
+};
+
+/* Word cards: w = English, id = Indonesian, pic = scene */
+const WORDS = [
+  { w: 'family', id: 'keluarga', pic: 'f_family' },
+  { w: 'father', id: 'ayah', pic: 'f_father' },
+  { w: 'mother', id: 'ibu', pic: 'f_mother' },
+  { w: 'sister', id: 'saudara perempuan', pic: 'f_sister' },
+  { w: 'morning', id: 'pagi', pic: 'd_morning' },
+  { w: 'teeth', id: 'gigi', pic: 'd_teeth' },
+  { w: 'bath', id: 'mandi', pic: 'd_bath' },
+  { w: 'breakfast', id: 'sarapan', pic: 'd_breakfast' },
+  { w: 'school', id: 'sekolah', pic: 'd_school' },
+  { w: 'afternoon', id: 'siang / sore', pic: 'd_afternoon' },
+  { w: 'home', id: 'rumah', pic: 'd_home' },
+  { w: 'lunch', id: 'makan siang', pic: 'd_lunch' },
+  { w: 'homework', id: 'PR (tugas rumah)', pic: 'd_homework' },
+  { w: 'night', id: 'malam', pic: 'd_night' },
+  { w: 'book', id: 'buku', pic: 'd_read' },
+  { w: 'sleep', id: 'tidur', pic: 'd_sleep' },
+  { w: 'zoo', id: 'kebun binatang', pic: 'z_go' },
+  { w: 'elephant', id: 'gajah', pic: 'z_elephant' },
+  { w: 'monkey', id: 'monyet', pic: 'z_monkey' },
+  { w: 'banana', id: 'pisang', pic: 'z_banana', nopic: true },
+  { w: 'lion', id: 'singa', pic: 'z_lion' },
+  { w: 'bird', id: 'burung', pic: 'z_bird' }
+];
+
+/* Tap a word -> meaning */
+const DICT = {
+  this: 'ini', is: 'adalah', my: 'milikku', family: 'keluarga', father: 'ayah', mother: 'ibu', sister: 'saudara perempuan',
+  he: 'dia (laki-laki)', she: 'dia (perempuan)', tall: 'tinggi', kind: 'baik hati', happy: 'senang', me: 'aku', i: 'aku', am: 'adalah (untuk aku)',
+  too: 'juga', love: 'sayang / cinta', morning: 'pagi', afternoon: 'siang / sore', night: 'malam', wake: 'bangun', up: 'naik / atas',
+  brush: 'menyikat', teeth: 'gigi', take: 'mengambil', a: 'sebuah', bath: 'mandi', eat: 'makan', breakfast: 'sarapan', lunch: 'makan siang',
+  go: 'pergi', to: 'ke', school: 'sekolah', come: 'datang', home: 'rumah', do: 'mengerjakan', homework: 'PR', read: 'membaca', book: 'buku',
+  bed: 'tempat tidur', good: 'baik / selamat', zoo: 'kebun binatang', see: 'melihat', an: 'sebuah', elephant: 'gajah', big: 'besar',
+  monkey: 'monyet', eats: 'makan', banana: 'pisang', lion: 'singa', says: 'berkata', roar: 'raaar (suara singa)', bird: 'burung',
+  can: 'bisa', fly: 'terbang', like: 'suka', the: '(kata sandang)', and: 'dan'
+};
+
+const shuf = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+
+const SPEEDS = [
+  { n: 'Slow', r: 0.65, i: 'turtle' },
+  { n: 'Normal', r: 0.85, i: 'rabbit' },
+  { n: 'Fast', r: 1.1, i: 'rocket' }
+];
+const nearestSpeed = r => SPEEDS.reduce((a, b) => Math.abs(b.r - r) < Math.abs(a.r - r) ? b : a);
+const ICON_PLAY = '<svg class="fill" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+const ICON_PAUSE = '<svg class="fill" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+
+const S = { voice: '', rate: 0.85, pitch: 1, fs: 24, theme: 'auto', tr: false };
+const st = { paras: [], units: [], idx: 0, playing: false, done: false, title: '', key: '' };
+let token = 0, voices = [], wake = null, errs = 0, view = 'home', lastEl = null;
+
+/* ---------- storage ---------- */
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+};
+Object.assign(S, store.get('bl:settings3') || {});
+const saveSettings = () => store.set('bl:settings3', S);
+const GKEY = 'bl:games';
+const getGames = () => store.get(GKEY) || [];
+
+/* ============================================================
+   LEARNING_PACK  — all learning material lives here.
+   To add a theme: push into `themes`, then add items with that theme id.
+   item fields:
+     id, theme, level ('basic' = Beginner 3-5 + Advanced, 'advanced' = Advanced only)
+     word            single word / greeting (spoken first)
+     chunk           ready-to-use short phrase (2-4 words, Advanced level)
+     findPrompt      audio instruction for "Listen & Find"   (optional; default "Touch the <word>!")
+     roleplayPrompt  what the character says in the mini role-play
+     roleplayReply   what the character answers when the child picks right
+     hintId          thin optional Indonesian help (only shown when Bantu ID is on)
+     visual          scene id from ART (drawn in code, works offline)
+     actionAnimation swing | bounce | wiggle | tilt | flash | sway | roll | wave | pulse
+     audioPathOptional  null, or { word:'audio/door.mp3', chunk:'...', find:'...', prompt:'...', reply:'...' }
+                        (local files; if a file is missing the app falls back to speech)
+   ============================================================ */
+const LEARNING_PACK = {
+  themes: [
+    { id: 'home', name: 'My Home', icon: 'h_door', cls: '' },
+    { id: 'hello', name: 'Hello!', icon: 'g_hello', cls: 'c2' }
+  ],
+  items: [
+    { id: 'door', theme: 'home', level: 'basic', word: 'door', chunk: 'Open the door!', findPrompt: 'Touch the door!',
+      roleplayPrompt: 'Open the door, please!', roleplayReply: 'Thank you!', hintId: 'pintu · Buka pintunya!',
+      visual: 'h_door', actionAnimation: 'swing', audioPathOptional: null },
+    { id: 'ball', theme: 'home', level: 'basic', word: 'ball', chunk: 'A red ball.', findPrompt: 'Find the red ball!',
+      roleplayPrompt: 'I want the ball, please!', roleplayReply: 'Yay! Thank you!', hintId: 'bola · Sebuah bola merah.',
+      visual: 'h_ball', actionAnimation: 'roll', audioPathOptional: null },
+    { id: 'water', theme: 'home', level: 'basic', word: 'water', chunk: 'Drink water!', findPrompt: 'Touch the water!',
+      roleplayPrompt: 'I want water, please!', roleplayReply: 'Ahh! Thank you!', hintId: 'air · Minum air!',
+      visual: 'h_water', actionAnimation: 'tilt', audioPathOptional: null },
+    { id: 'milk', theme: 'home', level: 'basic', word: 'milk', chunk: 'I like milk.', findPrompt: 'Find the milk!',
+      roleplayPrompt: 'I want milk, please!', roleplayReply: 'Yummy! Thank you!', hintId: 'susu · Aku suka susu.',
+      visual: 'h_milk', actionAnimation: 'tilt', audioPathOptional: null },
+    { id: 'bed', theme: 'home', level: 'basic', word: 'bed', chunk: 'Go to bed!', findPrompt: 'Touch the bed!',
+      roleplayPrompt: 'I am sleepy.', roleplayReply: 'Go to bed. Good night!', hintId: 'tempat tidur · Pergi tidur!',
+      visual: 'h_bed', actionAnimation: 'sway', audioPathOptional: null },
+    { id: 'spoon', theme: 'home', level: 'basic', word: 'spoon', chunk: 'Take a spoon.', findPrompt: 'Find the spoon!',
+      roleplayPrompt: 'I need a spoon, please!', roleplayReply: 'Here you are!', hintId: 'sendok · Ambil sebuah sendok.',
+      visual: 'h_spoon', actionAnimation: 'bounce', audioPathOptional: null },
+    { id: 'chair', theme: 'home', level: 'advanced', word: 'chair', chunk: 'Sit on the chair.', findPrompt: 'Touch the chair!',
+      roleplayPrompt: 'Sit down, please!', roleplayReply: 'Thank you!', hintId: 'kursi · Duduk di kursi.',
+      visual: 'h_chair', actionAnimation: 'wiggle', audioPathOptional: null },
+    { id: 'lamp', theme: 'home', level: 'advanced', word: 'lamp', chunk: 'Turn on the lamp!', findPrompt: 'Find the lamp!',
+      roleplayPrompt: 'It is dark. Turn on the lamp!', roleplayReply: 'Now I can see!', hintId: 'lampu · Nyalakan lampunya!',
+      visual: 'h_lamp', actionAnimation: 'flash', audioPathOptional: null },
+
+    { id: 'hello', theme: 'hello', level: 'basic', word: 'Hello!', chunk: 'Hello, friend!', findPrompt: 'Find hello!',
+      roleplayPrompt: 'Hello! Hello!', roleplayReply: 'Hello! Nice to meet you!', hintId: 'halo · Halo, teman!',
+      visual: 'g_hello', actionAnimation: 'wave', audioPathOptional: null },
+    { id: 'morning', theme: 'hello', level: 'basic', word: 'Good morning!', chunk: 'Good morning, Mom!', findPrompt: 'Find good morning!',
+      roleplayPrompt: 'The sun is up!', roleplayReply: 'Good morning, Mom!', hintId: 'selamat pagi · Selamat pagi, Ibu!',
+      visual: 'd_morning', actionAnimation: 'pulse', audioPathOptional: null },
+    { id: 'thanks', theme: 'hello', level: 'basic', word: 'Thank you!', chunk: 'Thank you, Mom!', findPrompt: 'Find thank you!',
+      roleplayPrompt: 'Here is your milk.', roleplayReply: 'Thank you!', hintId: 'terima kasih · Terima kasih, Ibu!',
+      visual: 'g_thanks', actionAnimation: 'pulse', audioPathOptional: null },
+    { id: 'bye', theme: 'hello', level: 'basic', word: 'Bye-bye!', chunk: 'Bye-bye! See you!', findPrompt: 'Find bye-bye!',
+      roleplayPrompt: 'I go to school now.', roleplayReply: 'Bye-bye! See you!', hintId: 'dadah · Sampai jumpa!',
+      visual: 'g_bye', actionAnimation: 'wave', audioPathOptional: null },
+    { id: 'night', theme: 'hello', level: 'basic', word: 'Good night!', chunk: 'Good night. Sweet dreams!', findPrompt: 'Find good night!',
+      roleplayPrompt: 'It is time to sleep.', roleplayReply: 'Good night, Mom!', hintId: 'selamat malam · Mimpi indah!',
+      visual: 'd_goodnight', actionAnimation: 'sway', audioPathOptional: null }
+  ]
+};
+const STICKERS = ['🌟', '🦄', '🐯', '🚀', '🍎', '🎈', '🐼', '🌈', '🐬', '🦋'];
+
+/* learner progress + preferences (simple, localStorage only) */
+const L = Object.assign({ level: 'advanced', read: true, help: false, stickers: [], seen: {}, done: {} }, store.get('bl:learn1') || {});
+const saveL = () => store.set('bl:learn1', L);
+
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
 }
-const lab=c=>typeof c=='number'?c:(c.n?c.n:(c.t?c.w:c.e));
-const chs=q=>'<div class="chs">'+q.ch.map((c,i)=>`<button class="ch" data-a="ch" data-i="${i}">${lab(c)}</button>`).join('')+'</div>';
-const blocks=n=>'<div class="blk">'+Array.from({length:n/10|0},()=>'<div>'+'🟦'.repeat(10)+'</div>').join('')+(n%10?'<div>'+'🟨'.repeat(n%10)+'</div>':'')+'</div>';
-function playHTML(){const q=G.q;let h=`<div class="pl"><p class="idn">Soal ke-${G.n+1}</p>`;
- if(G.type=='pos')h+=`<p class="en">${q.say}</p><p class="idn">${PI[q.t.pos]}</p>`+hear(q.say)+scene(null,true);
- else if(G.type=='count')h+=`<p class="en">How many? 👀</p><p class="idn">Hitung balok-baloknya!</p>`+hear(q.say)+blocks(q.n)+chs(q);
- else h+=`<p class="en">Listen! 👂</p><p class="idn">Dengarkan, lalu pilih jawabannya.</p>`+hear(q.say)+chs(q);
- return h+'<div id="fb" class="fb"></div><button data-a="quit">Selesai ✋</button></div>'}
-const fb=t=>{const e=$('#fb');if(e)e.textContent=t};
+const clamp = i => Math.max(0, Math.min(st.units.length - 1, i));
 
-/* ---------- Bottom sheet (Belajar) ---------- */
-function openSheet(i){const it=M[S.k-1].items[i];S.sel=i;
- document.querySelectorAll('.card').forEach((c,j)=>c.classList.toggle('on',j==i));
- const ph=it.p.split(' ').map(w=>'<span class="wd">'+w.split('-').map(s=>'<i>'+s+'</i>').join('')+'</span>').join('');
- $('#sheet').innerHTML=`<button class="x" data-a="close" aria-label="Tutup">✖</button>${it.pos?scene(it.pos):`<div class="bigE">${it.e}</div>`}<h2>${it.w}</h2><div class="ph">🔤 ${ph}</div><p class="idn">Artinya: ${it.id}${it.x?' · '+it.x:''}</p>`
-  +it.s.map(s=>`<button class="sen" data-a="say" data-t="${esc(s[0])}">🔊 ${s[0]}<small>${s[1]}</small></button>`).join('<div style="height:8px"></div>')
-  +`<div class="row"><button class="go" data-a="again">🔊 Dengarkan</button><button data-a="slow">🐢 Dengarkan Pelan</button></div><p class="idn">Cara baca ditulis ala Indonesia ya.</p>`;
- $('#sheet').classList.add('open');document.body.classList.add('so');
- say(it.w,.85,()=>say(it.s[0][0]))}
-function closeSheet(){stopAudio();$('#sheet').classList.remove('open');document.body.classList.remove('so');S.sel=null}
+function splitUnits(t) {
+  const sents = t.replace(/([.!?…]+["'”’)\]]*)(\s+)/g, '$1\u0001').split('\u0001');
+  const res = [];
+  for (let s of sents) {
+    s = s.trim();
+    while (s.length > 200) {
+      let cut = s.lastIndexOf(', ', 200);
+      if (cut < 80) cut = s.lastIndexOf(' ', 200);
+      if (cut <= 0) cut = 200;
+      res.push(s.slice(0, cut + 1).trim());
+      s = s.slice(cut + 1).trim();
+    }
+    if (s) res.push(s);
+  }
+  return res;
+}
 
-/* ---------- Permainan ---------- */
-function nextQ(){if(!G)return;G.tries=0;G.lock=0;const m=M[G.k-1],pool=m.items.filter(x=>!x.pos);let q;
- if(G.type=='listen'){const t=rnd(pool),same=pool.filter(x=>x!==t&&x.g==t.g),ch=sh([t,...sh(same).slice(0,2)]);
-  const useS=G.k==1&&Math.random()<.5;q={t,ch,say:useS?t.s[0][0]:t.w,ans:ch.indexOf(t),word:t.w}}
- else if(G.type=='pos'){const t=rnd(m.items.filter(x=>x.pos));q={t,say:PQ[t.pos]}}
- else{const n=21+Math.random()*30|0,set=new Set([n]);while(set.size<3){const d=n+rnd([-10,-1,1,10,-2,2]);if(d>=21&&d<=50)set.add(d)}
-  const ch=sh([...set]);q={n,ch,ans:ch.indexOf(n),say:'How many blocks?',word:nums[n-21].w}}
- G.q=q;render();setTimeout(()=>G&&say(q.say),350)}
-function win(txt){G.lock=1;addStar(1,G.k);G.n++;fb('Hebat! ⭐ +1');say(txt);
- setTimeout(()=>{if(!G)return;G.n%3==0?tpr():nextQ()},1800)}
-function tpr(){const m=rnd(MS);G.lock=1;
- document.body.insertAdjacentHTML('beforeend',`<div class="ov" id="ov"><div class="mc"><div class="big">🏃</div><h2>Kartu Misi Gerak!</h2><p class="en">${m[0]}</p><p class="idn">${m[1]}</p><div class="row"><button data-a="say" data-t="${esc(m[0])}">🔊 Dengarkan</button></div><button class="go" data-a="tprdone">Aku sudah melakukannya! 🎉</button></div></div>`);
- setTimeout(()=>say(m[0]),300)}
+/* ---------- views ---------- */
+function showHome() {
+  pause(true); learnLeave();
+  view = 'home';
+  $('#reader').hidden = true; $('#learn').hidden = true; $('#home').hidden = false;
+  renderStories(); renderGames();
+}
+function showReader() {
+  if (view !== 'reader' && !APP) history.pushState({ k: 'reader' }, '');
+  view = 'reader';
+  $('#home').hidden = true; $('#learn').hidden = true; $('#reader').hidden = false;
+}
 
-/* ---------- Klik ---------- */
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,d=b.dataset;
- if(a=='say')say(d.t,parseFloat(d.r)||.85);
- else if(a=='mod'){S={scr:'mod',k:+d.k,tab:'l',sel:null};render()}
- else if(a=='tab'){closeSheet();S.tab=d.t;render()}
- else if(a=='sel')openSheet(+d.i);
- else if(a=='close')closeSheet();
- else if(a=='again'){const it=M[S.k-1].items[S.sel];say(it.w,.85,()=>say(it.s[0][0]))}
- else if(a=='slow'){const it=M[S.k-1].items[S.sel];say(it.w,.5,()=>say(it.s[0][0],.5))}
- else if(a=='badges'){closeSheet();G=null;S.scr='badges';render()}
- else if(a=='back'){closeSheet();G=null;S.scr={play:'mod',mod:'home',badges:'home'}[S.scr];if(S.scr=='home')S.k=0;render()}
- else if(a=='start'){G={k:S.k,type:d.t,n:0,tries:0,lock:0};S.scr='play';nextQ()}
- else if(a=='quit'){stopAudio();G=null;S.scr='mod';S.tab='p';render()}
- else if(a=='ch'&&G&&!G.lock){const i=+d.i,q=G.q,all=document.querySelectorAll('.ch');
-  if(i==q.ans){b.classList.add('good');win(q.word)}
-  else{G.tries++;b.classList.add('soft');b.disabled=true;fb('Hampir! Dengarkan lagi, lalu coba pilihan lain 👂');if(G.tries>=2)all[q.ans].classList.add('hint');say(q.say)}}
- else if(a=='slot'&&G&&!G.lock){const k=d.k,c=$('#cat');c.style.left=POS[k][0]+'%';c.style.top=POS[k][1]+'%';c.style.zIndex=k=='behind'?1:3;
-  if(k==G.q.t.pos){b.classList.add('hint');win('Great job!')}
-  else{G.tries++;fb('Hampir! Dengarkan lagi, lalu coba tempat lain 👂');if(G.tries>=2)document.querySelector('.slot[data-k="'+G.q.t.pos+'"]').classList.add('hint');say(G.q.say)}}
- else if(a=='tprdone'){stopAudio();const o=$('#ov');if(o)o.remove();addStar(2,'tpr');toast('Hebat! Bonus ⭐⭐');if(G)nextQ()}
+function renderStories() {
+  const box = $('#stories'); box.textContent = '';
+  STORIES.forEach(s => {
+    const b = document.createElement('button'); b.className = 'card ' + s.cls;
+    const ico = document.createElement('span'); ico.className = 'thumb'; ico.innerHTML = ART.svg(s.scene); ico.setAttribute('aria-hidden', 'true');
+    const txt = document.createElement('span'); txt.className = 'txt';
+    const t = document.createElement('b'); t.textContent = s.title;
+    const sm = document.createElement('small'); sm.textContent = (store.get('bl:i:' + s.id) || 0) > 0 ? 'Continue' : 'Read and listen';
+    const best = store.get('bl:q:' + s.id), qn = (QUIZ[s.id] || []).length;
+    if (best != null && qn) sm.textContent += ' · ⭐ ' + best + '/' + qn;
+    txt.append(t, sm); b.append(ico, txt);
+    b.addEventListener('click', () => openStory(s));
+    box.appendChild(b);
+  });
+}
+function openStory(s) {
+  setDoc(s.paras, s.title, store.get('bl:i:' + s.id) || 0, s.id);
+}
+
+function renderGames() {
+  const box = $('#recent'); box.textContent = '';
+  const list = getGames().slice().sort((a, b) => (b.ts || 0) - (a.ts || 0));
+  $('#recentHead').hidden = !list.length;
+  list.forEach(g => {
+    const row = document.createElement('div'); row.className = 'rc';
+    const b = document.createElement('button'); b.className = 'card blue';
+    const ico = document.createElement('span'); ico.className = 'ico sm'; ico.innerHTML = ICONS.gamepad; ico.setAttribute('aria-hidden', 'true');
+    const txt = document.createElement('span'); txt.className = 'txt';
+    const t = document.createElement('b'); t.textContent = g.name;
+    const sm = document.createElement('small'); sm.textContent = 'Tap to play';
+    txt.append(t, sm); b.append(ico, txt);
+    b.addEventListener('click', () => openGameByName(g.name));
+    const del = document.createElement('button'); del.className = 'del'; del.textContent = '✕';
+    del.setAttribute('aria-label', 'Remove ' + g.name);
+    del.addEventListener('click', () => { store.set(GKEY, getGames().filter(x => x.name !== g.name)); renderGames(); });
+    row.append(b, del); box.appendChild(row);
+  });
+}
+
+function setDoc(paras, title, idx, key) {
+  pause(true);
+  st.paras = paras; st.title = title; st.key = key; st.done = false;
+  const art = $('#rText'); art.textContent = ''; st.units = []; lastEl = null;
+  paras.forEach((p, pi) => {
+    const el = document.createElement(p.h ? 'h2' : 'p');
+    splitUnits(p.t).forEach((u, k) => {
+      const sp = document.createElement('span');
+      sp.className = 'u'; sp.dataset.i = st.units.length;
+      u.split(/(\s+)/).forEach(tok => {
+        if (!tok) return;
+        if (/^\s+$/.test(tok)) { sp.appendChild(document.createTextNode(tok)); return; }
+        const w = document.createElement('span'); w.className = 'w'; w.textContent = tok;
+        w.dataset.w = tok.replace(/[^\p{L}\p{N}'’-]/gu, '');
+        sp.appendChild(w);
+      });
+      sp.appendChild(document.createTextNode(' '));
+      st.units.push({ t: u, el: sp, pi, pic: (p.p && p.p[k]) || '' }); el.appendChild(sp);
+    });
+    art.appendChild(el);
+  });
+  $('#rTitle').textContent = title;
+  $('#pos').max = Math.max(0, st.units.length - 1);
+  st.idx = clamp(idx || 0);
+  showReader();
+  $('#rScroll').scrollTop = 0;
+  mark(false); ui();
+}
+
+function mark(scroll) {
+  if (lastEl) lastEl.classList.remove('on');
+  const u = st.units[st.idx]; if (!u) return;
+  u.el.classList.add('on'); lastEl = u.el;
+  const pc = $('#pic'); pc.innerHTML = ART.svg(u.pic);
+  pc.classList.remove('pop'); void pc.offsetWidth; pc.classList.add('pop');
+  updateTr();
+  if (scroll) u.el.scrollIntoView({ block: 'center' });
+}
+function ui() {
+  $('#play').innerHTML = (st.playing ? ICON_PAUSE : ICON_PLAY) + '<i>' + (st.playing ? 'Pause' : 'Play') + '</i>';
+  $('#play').setAttribute('aria-label', st.playing ? 'Pause' : 'Play');
+  $('#pos').value = st.idx;
+  $('#posLabel').textContent = st.units.length ? (st.idx + 1) + ' / ' + st.units.length : '0 / 0';
+  const sp = nearestSpeed(S.rate);
+  $('#speedTxt').textContent = sp.n; $('#speedIco').innerHTML = ICONS[sp.i];
+}
+const saveIdx = () => { if (st.key) store.set('bl:i:' + st.key, st.idx); };
+
+/* ---------- reading aloud ---------- */
+function curVoice() { return voices.find(x => x.key === S.voice) || null; }
+function startAt(i) {
+  if (!st.units.length) return;
+  if (!HAS_TTS) { toast('Text-to-speech is not supported on this device.'); return; }
+  st.idx = clamp(i); st.playing = true; st.done = false; errs = 0;
+  const my = ++token; stopSpeech(); lock(true); mark(true); ui();
+  setTimeout(() => { if (my === token) speakUnit(my); }, 80);
+}
+function speakUnit(my) {
+  const u = st.units[st.idx];
+  if (!u) return finish();
+  mark(true); ui(); saveIdx();
+  const v = curVoice();
+  const next = () => {
+    if (my !== token) return;
+    st.idx++;
+    if (st.idx >= st.units.length) { st.idx = st.units.length - 1; return finish(); }
+    speakUnit(my);
+  };
+  const fail = e => {
+    if (my !== token) return;
+    const code = (e && (e.error || e.message)) || '';
+    if (code === 'interrupted' || code === 'canceled') return;
+    if (++errs > 3) { pause(); toast('Voice failed. Check Text-to-speech in phone settings, or choose another voice.'); return; }
+    next();
+  };
+  if (NATIVE_TTS) {
+    const o = { text: u.t, lang: (v && v.lang) || 'en-US', rate: S.rate, pitch: S.pitch, volume: 1.0, category: 'playback', queueStrategy: 0 };
+    if (v && v.idx != null) o.voice = v.idx;
+    NATIVE_TTS.speak(o).then(() => { errs = 0; next(); }).catch(fail);
+    return;
+  }
+  const ut = new SpeechSynthesisUtterance(u.t);
+  if (v && v.obj) { ut.voice = v.obj; ut.lang = v.lang; } else ut.lang = (v && v.lang) || 'en-US';
+  ut.rate = S.rate; ut.pitch = S.pitch;
+  ut.onstart = () => { errs = 0; };
+  ut.onend = next; ut.onerror = fail;
+  window._utt = ut;
+  synth.speak(ut);
+}
+function pause(silent) {
+  token++; st.playing = false;
+  stopSpeech(); lock(false);
+  if (!silent) { ui(); saveIdx(); }
+}
+function finish() {
+  token++; st.playing = false; st.done = true; lock(false); ui();
+  toast('Well done!');
+  setTimeout(() => { if (view === 'reader' && st.done && QUIZ[st.key]) openStoryQuiz(); }, 1200);
+}
+function toggle() {
+  if (!st.units.length) return;
+  if (st.playing) pause(); else startAt(st.done ? 0 : st.idx);
+}
+function step(d) {
+  const i = clamp(st.idx + d);
+  if (st.playing) startAt(i); else { st.idx = i; st.done = false; mark(true); ui(); saveIdx(); }
+}
+
+/* tap a word to hear only that word */
+function speakWord(word, el) {
+  if (!word) return;
+  if (!HAS_TTS) { toast('Text-to-speech is not supported on this device.'); return; }
+  pause(true); ui();
+  el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 900);
+  const mean = L.help && DICT[word.toLowerCase()];
+  if (mean) toast(word + ' = ' + mean);
+  const v = curVoice(), rate = Math.min(S.rate, 0.8);
+  if (NATIVE_TTS) {
+    const o = { text: word, lang: (v && v.lang) || 'en-US', rate, pitch: S.pitch, volume: 1.0, category: 'playback', queueStrategy: 0 };
+    if (v && v.idx != null) o.voice = v.idx;
+    const r = NATIVE_TTS.speak(o); if (r && r.catch) r.catch(() => {});
+    return;
+  }
+  setTimeout(() => {
+    const ut = new SpeechSynthesisUtterance(word);
+    if (v && v.obj) { ut.voice = v.obj; ut.lang = v.lang; } else ut.lang = (v && v.lang) || 'en-US';
+    ut.rate = rate; ut.pitch = S.pitch;
+    window._utt = ut; synth.speak(ut);
+  }, 60);
+}
+
+async function lock(on) {
+  try {
+    if (on && 'wakeLock' in navigator) wake = await navigator.wakeLock.request('screen');
+    else if (wake) { await wake.release(); wake = null; }
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && (st.playing || !$('#game').hidden)) lock(true);
 });
-render();
+
+/* ---------- voices & settings ---------- */
+async function loadVoices() {
+  let raw = [];
+  try {
+    if (NATIVE_TTS) {
+      const r = await NATIVE_TTS.getSupportedVoices();
+      raw = (r.voices || []).map((v, i) => ({
+        key: v.voiceURI || (v.name + '|' + v.lang), name: v.name, lang: v.lang || '', idx: i, local: v.localService
+      }));
+    } else if (synth) {
+      raw = synth.getVoices().map(v => ({ key: v.voiceURI, name: v.name, lang: v.lang, obj: v, local: v.localService }));
+    }
+  } catch (e) {}
+  const norm = v => v.lang.toLowerCase().replace('_', '-');
+  const rank = v => { const l = norm(v); return l === 'en-us' ? 0 : l.startsWith('en') ? 1 : 2; };
+  voices = raw.sort((a, b) => rank(a) - rank(b) || (a.lang + a.name).localeCompare(b.lang + b.name));
+  const sel = $('#voice'); sel.textContent = '';
+  if (!voices.length) {
+    const o = document.createElement('option'); o.textContent = 'Phone default voice'; o.value = ''; sel.appendChild(o);
+    return;
+  }
+  voices.forEach(v => {
+    const o = document.createElement('option');
+    o.value = v.key; o.textContent = v.name + ' (' + v.lang + ')'; sel.appendChild(o);
+  });
+  $('#voiceHint').hidden = voices.some(v => norm(v).startsWith('en'));
+  if (!voices.some(v => v.key === S.voice)) S.voice = voices[0].key;
+  sel.value = S.voice;
+}
+function applySettings() {
+  document.documentElement.dataset.theme = S.theme;
+  document.documentElement.style.setProperty('--fs', S.fs + 'px');
+  $('#rate').value = S.rate; $('#pitch').value = S.pitch; $('#theme').value = S.theme;
+  $('#rateVal').textContent = (+S.rate.toFixed(2)) + '×';
+  $('#pitchVal').textContent = (+S.pitch.toFixed(2));
+  ui();
+}
+function restartIfPlaying() { if (st.playing) startAt(st.idx); }
+$('#voice').addEventListener('change', e => { S.voice = e.target.value; saveSettings(); restartIfPlaying(); });
+$('#rate').addEventListener('input', e => { S.rate = +e.target.value; applySettings(); });
+$('#rate').addEventListener('change', () => { saveSettings(); restartIfPlaying(); });
+$('#pitch').addEventListener('input', e => { S.pitch = +e.target.value; applySettings(); });
+$('#pitch').addEventListener('change', () => { saveSettings(); restartIfPlaying(); });
+$('#theme').addEventListener('change', e => { S.theme = e.target.value; saveSettings(); applySettings(); });
+$('#fsUp').addEventListener('click', () => { S.fs = Math.min(40, S.fs + 2); saveSettings(); applySettings(); });
+$('#fsDown').addEventListener('click', () => { S.fs = Math.max(18, S.fs - 2); saveSettings(); applySettings(); });
+$('#speed').addEventListener('click', () => {
+  const i = SPEEDS.indexOf(nearestSpeed(S.rate));
+  S.rate = SPEEDS[(i + 1) % SPEEDS.length].r; saveSettings(); applySettings(); restartIfPlaying();
+});
+
+/* ---------- games (HTML files) ---------- */
+function ttsPoly() {
+  if (window.speechSynthesis) return;
+  var P = null; try { P = window.parent.__bhTTS; } catch (e) {}
+  if (!P) return;
+  function U(t) { this.text = t === undefined ? '' : String(t); this.lang = ''; this.rate = 1; this.pitch = 1; this.volume = 1; this.voice = null; this.onstart = null; this.onend = null; this.onerror = null; }
+  window.SpeechSynthesisUtterance = U;
+  var S = { paused: false, onvoiceschanged: null,
+    speak: function (u) { P.speak(u); }, cancel: function () { P.cancel(); },
+    pause: function () {}, resume: function () {}, getVoices: function () { return P.voices(); },
+    addEventListener: function () {}, removeEventListener: function () {} };
+  Object.defineProperty(S, 'speaking', { get: function () { return P.busy(); } });
+  Object.defineProperty(S, 'pending', { get: function () { return false; } });
+  window.speechSynthesis = S;
+}
+const POLY = '(' + ttsPoly.toString() + ')();';
+
+if (NATIVE_TTS) {
+  let queue = [], busy = false, gtok = 0;
+  const call = (u, n, ev) => { try { if (typeof u[n] === 'function') u[n](ev || {}); } catch (e) {} };
+  const run = async () => {
+    if (busy) return;
+    busy = true; const my = gtok;
+    while (queue.length && my === gtok) {
+      const u = queue.shift();
+      if (!u.text || !String(u.text).trim() || u.volume === 0) { call(u, 'onend'); continue; }
+      call(u, 'onstart');
+      try {
+        await NATIVE_TTS.speak({
+          text: String(u.text), lang: String(u.lang || 'en-US').replace('_', '-'),
+          rate: u.rate || 1, pitch: u.pitch || 1, volume: u.volume == null ? 1 : u.volume,
+          category: 'playback', queueStrategy: 0
+        });
+        if (my === gtok) call(u, 'onend');
+      } catch (e) {
+        if (my === gtok) call(u, 'onerror', { error: 'synthesis-failed', message: String((e && e.message) || e) });
+      }
+    }
+    if (my === gtok) busy = false;
+  };
+  window.__bhTTS = {
+    speak: u => { queue.push(u); run(); },
+    cancel: () => { gtok++; queue = []; busy = false; stopSpeech(); },
+    busy: () => busy || queue.length > 0,
+    voices: () => voices.map(v => ({ name: v.name, lang: v.lang, voiceURI: v.key, default: false, localService: !!v.local }))
+  };
+}
+function withTTS(html) {
+  if (!NATIVE_TTS) return html;
+  const tag = '<script>' + POLY + '<\/script>';
+  for (const re of [/<head[^>]*>/i, /<html[^>]*>/i]) {
+    if (re.test(html)) return html.replace(re, m => m + tag);
+  }
+  return tag + html;
+}
+
+let gameURL = null;
+function playGame(html) {
+  pause(true); ui(); closeGame();
+  gameURL = URL.createObjectURL(new Blob([withTTS(html)], { type: 'text/html' }));
+  const fr = document.createElement('iframe');
+  fr.id = 'gameFrame'; fr.src = gameURL;
+  fr.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-modals allow-pointer-lock');
+  fr.setAttribute('allow', 'autoplay; fullscreen');
+  $('#game').prepend(fr); $('#game').hidden = false;
+  if (!APP) history.pushState({ k: 'game' }, '');
+  lock(true);
+}
+function closeGame() {
+  const fr = $('#gameFrame'); if (fr) fr.remove();
+  if (gameURL) { URL.revokeObjectURL(gameURL); gameURL = null; }
+  if (!$('#game').hidden) { $('#game').hidden = true; lock(false); renderGames(); }
+}
+function saveAndPlay(fname, html) {
+  const tm = html.match(/<title[^>]*>([^<]{1,40})<\/title>/i);
+  const name = ((tm && tm[1].trim()) || fname.replace(/\.[^.]+$/, '')).slice(0, 40);
+  const list = getGames().filter(x => x.name !== name);
+  list.unshift({ name, html, ts: Date.now() });
+  try { localStorage.setItem(GKEY, JSON.stringify(list.slice(0, 8))); }
+  catch (err) { toast('Game opened, but could not be saved (storage full).'); }
+  playGame(html);
+}
+function openGameByName(name) {
+  const g = getGames().find(x => x.name === name); if (!g) return;
+  g.ts = Date.now();
+  store.set(GKEY, [g, ...getGames().filter(x => x.name !== name)]);
+  playGame(g.html);
+}
+$('#fileGame').addEventListener('change', async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { saveAndPlay(f.name, await f.text()); } catch (err) { toast('Could not open this file.'); }
+  e.target.value = '';
+});
+
+/* ---------- translation, quiz, word cards ---------- */
+function sayText(text) {
+  if (!text || !HAS_TTS) return;
+  pause(true); ui();
+  const v = curVoice(), rate = Math.min(S.rate, 0.85);
+  if (NATIVE_TTS) {
+    const o = { text, lang: (v && v.lang) || 'en-US', rate, pitch: S.pitch, volume: 1.0, category: 'playback', queueStrategy: 0 };
+    if (v && v.idx != null) o.voice = v.idx;
+    const r = NATIVE_TTS.speak(o); if (r && r.catch) r.catch(() => {});
+    return;
+  }
+  setTimeout(() => {
+    const ut = new SpeechSynthesisUtterance(text);
+    if (v && v.obj) { ut.voice = v.obj; ut.lang = v.lang; } else ut.lang = (v && v.lang) || 'en-US';
+    ut.rate = rate; ut.pitch = S.pitch;
+    window._utt = ut; synth.speak(ut);
+  }, 60);
+}
+
+function updateTr() {
+  const u = st.units[st.idx], box = $('#trBox');
+  const txt = (u && st.key && TRS[st.key]) ? (TRS[st.key][u.pi] || '') : '';
+  box.hidden = !(L.help && txt); box.textContent = txt;
+}
+/* one switch (Bantu ID) controls every Indonesian helper in the app */
+$('#btnTr').addEventListener('click', () => { L.help = !L.help; saveL(); applyLearnPrefs(); updateTr(); });
+
+const Q = { list: [], i: 0, score: 0, key: '', title: '', gen: null, locked: false };
+function openQuiz(list, title, key, gen) {
+  Q.list = list; Q.i = 0; Q.score = 0; Q.miss = false; Q.key = key; Q.title = title; Q.gen = gen || null;
+  $('#qTitle').textContent = title;
+  renderQ();
+  const d = $('#dlgQuiz'); if (!d.open) d.showModal();
+}
+function openStoryQuiz() {
+  const qs = QUIZ[st.key]; if (!qs) return;
+  pause(true); ui();
+  openQuiz(qs, st.title + ' · Quiz', st.key);
+}
+function renderQ() {
+  const q = Q.list[Q.i], body = $('#qBody');
+  body.textContent = ''; Q.locked = false; Q.miss = false;
+  $('#qNext').hidden = true; $('#qFeed').textContent = '';
+  $('#qCount').textContent = (Q.i + 1) + ' / ' + Q.list.length;
+  if (q.pic) { const pc = document.createElement('div'); pc.className = 'qpic'; pc.innerHTML = ART.svg(q.pic); pc.setAttribute('aria-hidden', 'true'); body.appendChild(pc); }
+  const h = document.createElement('p'); h.className = 'qq'; h.textContent = q.q; body.appendChild(h);
+  if (q.id && L.help) { const i = document.createElement('p'); i.className = 'qid'; i.textContent = q.id; body.appendChild(i); }
+  const lb = document.createElement('button'); lb.className = 'btn'; lb.textContent = '🔊 Listen';
+  lb.addEventListener('click', () => sayText(q.say || q.q)); body.appendChild(lb);
+  const opts = shuf(q.o.map((o, k) => ({ o: typeof o === 'string' ? { t: o } : o, ok: k === q.a })));
+  const grid = document.createElement('div'); grid.className = 'qgrid' + (opts[0].o.pic ? ' pics' : '');
+  opts.forEach(opt => {
+    const b = document.createElement('button'); b.className = 'qopt'; opt.b = b;
+    if (opt.o.pic) { b.classList.add('isimg'); b.innerHTML = ART.svg(opt.o.pic); b.setAttribute('aria-label', opt.o.say || 'picture'); }
+    else b.textContent = opt.o.t;
+    b.addEventListener('click', () => pickQ(opt, opts));
+    grid.appendChild(b);
+  });
+  body.appendChild(grid);
+  if (q.autosay) setTimeout(() => sayText(q.say), 300);
+}
+function pickQ(opt, opts) {
+  if (Q.locked) return;
+  if (!opt.ok) {
+    /* gentle: dim the choice, say "Try again!", let the child try again — never reveal or punish */
+    opt.b.classList.add('soft'); opt.b.disabled = true; Q.miss = true;
+    $('#qFeed').textContent = 'Try again! 💪'; sayText('Try again!'); buzz();
+    return;
+  }
+  Q.locked = true;
+  opt.b.classList.add('ok');
+  if (!Q.miss) Q.score++;
+  $('#qFeed').textContent = 'Great job! 🎉';
+  const right = opt.o;
+  if (right.say) sayText(right.say);
+  $('#qNext').textContent = Q.i < Q.list.length - 1 ? 'Next ›' : 'Finish';
+  $('#qNext').hidden = false;
+}
+$('#qNext').addEventListener('click', () => {
+  if (Q.i < Q.list.length - 1) { Q.i++; renderQ(); } else showResult();
+});
+function showResult() {
+  const n = Q.list.length, s = Q.score;
+  const stars = s === n ? 3 : s >= n * 0.6 ? 2 : 1;   /* always at least one star */
+  if (Q.key) {
+    const prev = store.get('bl:q:' + Q.key);
+    if (prev == null || s > prev) store.set('bl:q:' + Q.key, s);
+    renderStories();
+  }
+  const body = $('#qBody'); body.textContent = '';
+  $('#qNext').hidden = true; $('#qFeed').textContent = ''; $('#qCount').textContent = '';
+  const st3 = document.createElement('p'); st3.className = 'stars'; st3.textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+  const sc = document.createElement('p'); sc.className = 'score'; sc.textContent = 'Score: ' + s + ' / ' + n;
+  const msg = document.createElement('p'); msg.className = 'qfeed';
+  msg.textContent = stars === 3 ? 'Perfect! 🎉' : stars >= 2 ? 'Well done! 👏' : 'Good try! 💪';
+  const again = document.createElement('button'); again.className = 'btn primary'; again.textContent = '🔁 Play again';
+  again.addEventListener('click', () => openQuiz(Q.gen ? Q.gen() : Q.list, Q.title, Q.key, Q.gen));
+  body.append(st3, sc, msg, again);
+}
+$('#btnQuiz').addEventListener('click', openStoryQuiz);
+
+let ci = 0;
+function showCard() {
+  const c = WORDS[ci];
+  $('#cPic').innerHTML = ART.svg(c.pic);
+  $('#cWordTxt').textContent = c.w; $('#cId').textContent = c.id; $('#cId').hidden = !L.help;
+  $('#cNum').textContent = (ci + 1) + ' / ' + WORDS.length + ' · Tap the word to hear it';
+}
+function moveCard(d) { ci = (ci + d + WORDS.length) % WORDS.length; showCard(); sayText(WORDS[ci].w); }
+function buildWordQuiz() {
+  const pool = WORDS.filter(x => !x.nopic);
+  return shuf(pool).slice(0, 6).map(w => {
+    const others = shuf(pool.filter(x => x !== w && x.pic !== w.pic)).slice(0, 2);
+    return {
+      q: 'Which one is "' + w.w + '"?', id: 'Mana yang "' + w.id + '"?', say: 'Touch the ' + w.w + '!', autosay: true,
+      o: [w, ...others].map(x => ({ pic: x.pic, say: x.w })), a: 0
+    };
+  });
+}
+$('#openCards').addEventListener('click', () => { ci = 0; showCard(); $('#dlgCards').showModal(); });
+$('#cWord').addEventListener('click', () => sayText(WORDS[ci].w));
+$('#cPrev').addEventListener('click', () => moveCard(-1));
+$('#cNext').addEventListener('click', () => moveCard(1));
+$('#cPractice').addEventListener('click', () => {
+  $('#dlgCards').close();
+  openQuiz(buildWordQuiz(), 'Word Practice', 'words', buildWordQuiz);
+});
+
+/* ============================================================
+   PLAY & LEARN  (oral-first, 3 active stages, no punishment)
+   Stage 1 Free play  ->  Stage 2 Listen & Find  ->  Stage 3 Say it / Role-play
+   ============================================================ */
+const delay = ms => new Promise(r => setTimeout(r, ms));
+const buzz = () => { try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) {} };
+const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+/* --- audio: local file if given, otherwise speech; resolves true when finished, false if interrupted --- */
+let sayGen = 0, curAudio = null;
+function stopSay() {
+  sayGen++;
+  if (curAudio) { try { curAudio.pause(); } catch (e) {} curAudio = null; }
+  stopSpeech();
+}
+const learnRate = () => Math.min(S.rate, L.level === 'basic' ? 0.75 : 0.85);   /* a little slower for the little ones */
+function say(text, audio) {
+  stopSay();
+  const my = sayGen;
+  return new Promise(resolve => {
+    let fin = false;
+    const done = () => { if (fin) return; fin = true; resolve(my === sayGen); };
+    const tts = () => {
+      if (!text) return done();
+      if (!HAS_TTS) { setTimeout(done, Math.min(2600, 500 + text.length * 70)); return; }
+      const v = curVoice(), rate = learnRate();
+      setTimeout(done, 7000 + text.length * 90);          /* safety: some browsers never fire onend */
+      if (NATIVE_TTS) {
+        const o = { text, lang: (v && v.lang) || 'en-US', rate, pitch: S.pitch, volume: 1.0, category: 'playback', queueStrategy: 0 };
+        if (v && v.idx != null) o.voice = v.idx;
+        const r = NATIVE_TTS.speak(o);
+        if (r && r.then) r.then(done).catch(done); else done();
+        return;
+      }
+      setTimeout(() => {
+        if (my !== sayGen) return done();
+        const ut = new SpeechSynthesisUtterance(text);
+        if (v && v.obj) { ut.voice = v.obj; ut.lang = v.lang; } else ut.lang = (v && v.lang) || 'en-US';
+        ut.rate = rate; ut.pitch = S.pitch; ut.onend = done; ut.onerror = done;
+        window._utt = ut; synth.speak(ut);
+      }, 60);
+    };
+    if (audio) {
+      try {
+        const a = new Audio(audio); curAudio = a;
+        a.onended = done; a.onerror = () => { curAudio = null; tts(); };
+        const pr = a.play(); if (pr && pr.catch) pr.catch(() => { curAudio = null; tts(); });
+        return;
+      } catch (e) {}
+    }
+    tts();
+  });
+}
+const KINDS = {
+  word: i => i.word, chunk: i => i.chunk, prompt: i => i.roleplayPrompt, reply: i => i.roleplayReply,
+  find: i => i.findPrompt || ('Touch the ' + i.word + '!')
+};
+const sayKind = (item, kind) => say(KINDS[kind](item), item.audioPathOptional && item.audioPathOptional[kind]);
+
+/* --- state --- */
+const LS = { theme: null, items: [], stage: 0, run: 0, hintT: null, replay: null, seen: new Set() };
+const learnWrap = () => $('#lWrap');
+function learnLeave() { clearTimeout(LS.hintT); LS.run++; LS.stage = 0; stopSay(); }
+
+function applyLearnPrefs() {
+  $('#learn').classList.toggle('read', !!L.read);
+  document.body.classList.toggle('help', !!L.help);
+  $('#lRead').setAttribute('aria-pressed', String(!!L.read));
+  $('#lHelp').setAttribute('aria-pressed', String(!!L.help));
+  $('#btnTr').setAttribute('aria-pressed', String(!!L.help));
+  $('#btnTr').classList.toggle('primary', !!L.help);
+  $('#lvl').value = L.level; $('#rdm').value = L.read ? 'read' : 'pre'; $('#hlp').value = L.help ? 'on' : 'off';
+}
+
+/* --- small builders --- */
+function tileEl(it) {
+  const t = h('button', 'ltile');
+  t.type = 'button'; t.setAttribute('aria-label', it.word);
+  t.innerHTML = ART.svg(it.visual);
+  t.appendChild(h('span', 'lw ltext', it.word));
+  return t;
+}
+function anim(t, name) {
+  if (!name) return;
+  const c = 'a-' + name; t.classList.remove(c); void t.offsetWidth; t.classList.add(c);
+  setTimeout(() => t.classList.remove(c), 1400);
+}
+function burst(t) { const b = h('span', 'burst', '🌟'); t.appendChild(b); setTimeout(() => b.remove(), 1000); }
+function captionEl() {
+  const box = h('div', 'lcap'), t1 = h('div', 't1 ltext'), t2 = h('div', 't2 ltext'), hp = h('div', 'lhelp');
+  box.append(t1, t2, hp);
+  return {
+    box,
+    set(a, b, help) { t1.textContent = a || ''; t2.textContent = b || ''; hp.textContent = help || ''; box.classList.toggle('hashelp', !!help); },
+    more(b) { t2.textContent = b || ''; }
+  };
+}
+function stepsEl(n) {
+  const row = h('div', 'lsteps'); row.setAttribute('role', 'img'); row.setAttribute('aria-label', 'Step ' + n + ' of 3');
+  ['👆', '👂', L.level === 'basic' ? '🗣' : '💬'].forEach((ic, k) => row.appendChild(h('span', 'lstep' + (k + 1 === n ? ' on' : k + 1 < n ? ' done' : ''), ic)));
+  return row;
+}
+function setNext(label, fn, pulse) {
+  const b = $('#lNext'); b.hidden = false; b.textContent = label; b.classList.toggle('pulse', !!pulse);
+  b.onclick = fn;
+}
+const hideNext = () => { const b = $('#lNext'); b.hidden = true; b.classList.remove('pulse'); b.onclick = null; };
+function choicesFor(target, round) {
+  const n = Math.min(LS.items.length, L.level === 'basic' ? (round < 2 ? 2 : 3) : (round < 2 ? 3 : 4));
+  return shuf([target, ...shuf(LS.items.filter(i => i !== target)).slice(0, n - 1)]);
+}
+
+/* --- menu --- */
+function learnMenu() {
+  clearTimeout(LS.hintT); LS.run++; LS.stage = 0; LS.theme = null; stopSay();
+  $('#lTitle').textContent = 'Play & Learn'; $('#lFoot').hidden = true; $('#lBody').scrollTop = 0;
+  const w = learnWrap(); w.textContent = '';
+  const hi = h('button', 'btn lhi'); hi.type = 'button';
+  hi.append(h('span', null, '👋'), h('span', null, "Hello! Let's play!"));
+  hi.addEventListener('click', () => say("Hello! Let's play!"));
+  w.appendChild(hi);
+
+  const seg = h('div', 'seg'); seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', 'Level');
+  [['basic', 'Beginner · 3–5'], ['advanced', 'Advanced · 6–8']].forEach(([v, label]) => {
+    const b = h('button', 'btn', label); b.type = 'button'; b.setAttribute('aria-pressed', String(L.level === v));
+    b.addEventListener('click', () => { L.level = v; saveL(); applyLearnPrefs(); learnMenu(); });
+    seg.appendChild(b);
+  });
+  w.appendChild(seg);
+
+  LEARNING_PACK.themes.forEach(th => {
+    const n = LEARNING_PACK.items.filter(i => i.theme === th.id && (L.level === 'advanced' || i.level === 'basic')).length;
+    const b = h('button', 'card ' + th.cls); b.type = 'button';
+    const ico = h('span', 'thumb'); ico.innerHTML = ART.svg(th.icon); ico.setAttribute('aria-hidden', 'true');
+    const tx = h('span', 'txt'); const done = L.done[th.id] || 0;
+    tx.append(h('b', null, th.name), h('small', null, n + ' words' + (done ? ' · ⭐ ' + done : '')));
+    b.append(ico, tx); b.addEventListener('click', () => startTheme(th.id)); w.appendChild(b);
+  });
+
+  if (L.stickers.length) {
+    w.appendChild(h('h3', 'sub', 'My stickers'));
+    w.appendChild(h('div', 'lstickers', L.stickers.join(' ')));
+  }
+}
+
+/* --- session --- */
+function startTheme(id) {
+  const th = LEARNING_PACK.themes.find(t => t.id === id); if (!th) return;
+  const pool = LEARNING_PACK.items.filter(i => i.theme === id && (L.level === 'advanced' || i.level === 'basic'));
+  const n = Math.min(pool.length, L.level === 'basic' ? 5 : 6);          /* 5–8 items = a 5–10 minute round */
+  LS.theme = th; LS.items = shuf(pool).slice(0, n);
+  $('#lTitle').textContent = th.name;
+  goStage(1, true);
+}
+function goStage(n, intro) {
+  clearTimeout(LS.hintT); const my = ++LS.run; stopSay(); LS.stage = n; LS.replay = null;
+  const w = learnWrap(); w.textContent = ''; $('#lFoot').hidden = false; $('#lBody').scrollTop = 0; hideNext();
+  w.appendChild(stepsEl(n));
+  $('#lHear').onclick = () => { if (LS.replay) LS.replay(); };
+  if (n === 1) stageFree(my, w, intro);
+  else if (n === 2) stageFind(my, w);
+  else if (L.level === 'basic') stageSay(my, w);
+  else stageRole(my, w);
+}
+
+/* Stage 1 — free play: touch anything, hear it, see it move */
+function stageFree(my, w, intro) {
+  LS.seen = new Set();
+  const cap = captionEl(), grid = h('div', 'lgrid'); w.append(cap.box, grid);
+  const hello = () => { cap.set("Hello! Let's play!", '', ''); return say("Hello! Let's play!"); };
+  LS.replay = hello;
+  if (intro) hello(); else cap.set('', '', '');
+  setNext('Go! ▶', () => goStage(2), false);
+  LS.items.forEach(it => {
+    const t = tileEl(it); grid.appendChild(t);
+    t.addEventListener('click', async () => {
+      t.classList.add('seen'); LS.seen.add(it.id); L.seen[it.id] = (L.seen[it.id] || 0) + 1; saveL();
+      anim(t, it.actionAnimation);
+      cap.set(it.word, '', it.hintId);
+      LS.replay = async () => { cap.set(it.word, '', it.hintId); anim(t, it.actionAnimation); if (await sayKind(it, 'word')) chunk(); };
+      const chunk = async () => {
+        if (L.level === 'advanced' && it.chunk) { await delay(200); cap.more(it.chunk); await sayKind(it, 'chunk'); }
+      };
+      const ok = await sayKind(it, 'word');
+      if (!ok || my !== LS.run) return;
+      await chunk();
+      if (my === LS.run && LS.seen.size === LS.items.length) setNext('Go! ▶', () => goStage(2), true);
+    });
+  });
+}
+
+/* Stage 2 — listen & find: audio instruction, gentle hint after ~6.5s, no timer, no fail */
+function stageFind(my, w) {
+  const order = shuf(LS.items); let round = 0;
+  const cap = captionEl(), grid = h('div', 'lgrid'), prog = h('div', 'lprog'); w.append(cap.box, grid, prog);
+  const next = async () => {
+    if (my !== LS.run) return;
+    if (round >= order.length) return goStage(3);
+    const target = order[round]; let miss = 0, locked = false, targetBtn = null;
+    const armHint = () => { clearTimeout(LS.hintT); LS.hintT = setTimeout(showHint, 6500); };
+    const showHint = () => { if (my !== LS.run || locked) return; if (targetBtn) targetBtn.classList.add('hint'); sayKind(target, 'find'); };
+    grid.textContent = '';
+    prog.textContent = '⭐'.repeat(round) + '☆'.repeat(order.length - round);
+    cap.set(KINDS.find(target), '', target.hintId);
+    choicesFor(target, round).forEach(c => {
+      const t = tileEl(c); if (c === target) targetBtn = t; grid.appendChild(t);
+      t.addEventListener('click', async () => {
+        if (locked || my !== LS.run) return;
+        if (c !== target) {                       /* gentle feedback only */
+          miss++; anim(t, 'nope'); buzz(); say('Try again!');
+          if (miss >= 2 && targetBtn) targetBtn.classList.add('hint');
+          armHint(); return;
+        }
+        locked = true; clearTimeout(LS.hintT); targetBtn.classList.remove('hint'); t.classList.add('ok'); burst(t); anim(t, target.actionAnimation);
+        cap.set(target.word, '', target.hintId);
+        await say('Yes!'); if (my !== LS.run) return;
+        await sayKind(target, 'word'); if (my !== LS.run) return;
+        await delay(500); if (my !== LS.run) return;
+        round++; next();
+      });
+    });
+    LS.replay = () => { sayKind(target, 'find'); armHint(); };
+    armHint();
+    await sayKind(target, 'find');
+  };
+  next();
+}
+
+/* Stage 3 (Beginner) — say it: model the word, "Ayo Tirukan!" invites speaking, never graded */
+function stageSay(my, w) {
+  const list = shuf(LS.items).slice(0, 3); let i = 0, turnRun = 0;
+  const cap = captionEl(), box = h('div', 'lbig'), turn = h('div', 'lturn', 'Your turn! 🗣');
+  const tiru = h('button', 'btn primary big', '🗣 Ayo Tirukan!'); tiru.type = 'button';
+  w.append(cap.box, box, turn, tiru);
+  const show = async () => {
+    if (my !== LS.run) return;
+    const it = list[i]; turnRun++; turn.classList.remove('show');
+    box.innerHTML = ART.svg(it.visual); box.appendChild(h('div', 'ltext t1', it.word)); box.firstChild.style.borderRadius = '14px';
+    cap.set(it.word, '', it.hintId);
+    setNext(i < list.length - 1 ? 'Next ›' : 'Finish ✓', () => { if (i < list.length - 1) { i++; show(); } else finishSession(); }, false);
+    LS.replay = () => sayKind(it, 'word');
+    tiru.onclick = async () => {
+      const tr = ++turnRun; turn.classList.remove('show');
+      if (!(await sayKind(it, 'word')) || my !== LS.run || tr !== turnRun) return;
+      turn.textContent = 'Your turn! 🗣'; turn.classList.add('show');
+      await delay(3500); if (my !== LS.run || tr !== turnRun) return;
+      turn.textContent = 'Nice! 👏'; await delay(1500);
+      if (my === LS.run && tr === turnRun) turn.classList.remove('show');
+    };
+    await sayKind(it, 'word');
+  };
+  show();
+}
+
+/* Stage 3 (Advanced) — mini role-play: character asks, child chooses, character answers */
+function stageRole(my, w) {
+  const list = shuf(LS.items.filter(i => i.roleplayPrompt)).slice(0, 3); let i = 0, turnRun = 0;
+  const charBox = h('div', 'lchar'), cap = captionEl(), grid = h('div', 'lgrid'), turn = h('div', 'lturn', 'Your turn! 🗣');
+  const tiru = h('button', 'btn primary big', '🗣 Ayo Tirukan!'); tiru.type = 'button'; tiru.hidden = true;
+  w.append(charBox, cap.box, grid, turn, tiru);
+  const round = async () => {
+    if (my !== LS.run) return;
+    const it = list[i]; let miss = 0, locked = false, targetBtn = null; turnRun++;
+    const armHint = () => { clearTimeout(LS.hintT); LS.hintT = setTimeout(showHint, 6500); };
+    const showHint = () => { if (my !== LS.run || locked) return; if (targetBtn) targetBtn.classList.add('hint'); sayKind(it, 'prompt'); };
+    hideNext(); tiru.hidden = true; turn.classList.remove('show'); grid.textContent = '';
+    charBox.innerHTML = ART.svg('c_ask'); cap.set(it.roleplayPrompt, '', it.hintId);
+    choicesFor(it, i + 1).forEach(c => {
+      const t = tileEl(c); if (c === it) targetBtn = t; grid.appendChild(t);
+      t.addEventListener('click', async () => {
+        if (locked || my !== LS.run) return;
+        if (c !== it) { miss++; anim(t, 'nope'); buzz(); say('Try again!'); if (miss >= 2 && targetBtn) targetBtn.classList.add('hint'); armHint(); return; }
+        locked = true; clearTimeout(LS.hintT); targetBtn.classList.remove('hint'); t.classList.add('ok'); burst(t); anim(t, it.actionAnimation);
+        charBox.innerHTML = ART.svg('c_happy'); anim(charBox, 'pulse');
+        cap.set(it.roleplayReply, it.chunk, it.hintId);
+        LS.replay = () => sayKind(it, 'reply');
+        const ok = await sayKind(it, 'reply'); if (!ok || my !== LS.run) return;
+        tiru.hidden = false; tiru.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        setNext(i < list.length - 1 ? 'Next ›' : 'Finish ✓', () => { if (i < list.length - 1) { i++; round(); } else finishSession(); }, true);
+      });
+    });
+    tiru.onclick = async () => {
+      const tr = ++turnRun; turn.classList.remove('show');
+      if (!(await sayKind(it, 'reply')) || my !== LS.run || tr !== turnRun) return;
+      turn.textContent = 'Your turn! 🗣'; turn.classList.add('show');
+      await delay(3500); if (my !== LS.run || tr !== turnRun) return;
+      turn.textContent = 'Nice! 👏'; await delay(1500);
+      if (my === LS.run && tr === turnRun) turn.classList.remove('show');
+    };
+    LS.replay = () => { sayKind(it, 'prompt'); armHint(); };
+    armHint();
+    await sayKind(it, 'prompt');
+  };
+  round();
+}
+
+/* End of round — warm praise + sticker, easy ways to continue */
+function finishSession() {
+  clearTimeout(LS.hintT); const my = ++LS.run; LS.stage = 4;
+  const th = LS.theme, idx = LEARNING_PACK.themes.indexOf(th);
+  const stk = STICKERS[L.stickers.length % STICKERS.length];
+  L.done[th.id] = (L.done[th.id] || 0) + 1; L.stickers.push(stk); saveL();
+  const w = learnWrap(); w.textContent = ''; $('#lFoot').hidden = true; $('#lBody').scrollTop = 0;
+  w.append(h('div', 'lsticker', stk), h('div', 'lcap ltext', ''));
+  const cap = w.lastChild; cap.appendChild(h('div', 't1', 'Great job! Bye-bye!'));
+  const more = LEARNING_PACK.themes[(idx + 1) % LEARNING_PACK.themes.length];
+  const row = h('div', 'row'); row.style.flexWrap = 'wrap';
+  const b1 = h('button', 'btn primary big', '🔁 Play again'), b2 = h('button', 'btn big', '▶ ' + more.name), b3 = h('button', 'btn big', '🏠 Home');
+  [b1, b2, b3].forEach(b => { b.type = 'button'; });
+  if (more === th) b2.hidden = true;
+  b1.onclick = () => startTheme(th.id); b2.onclick = () => startTheme(more.id); b3.onclick = () => showHome();
+  row.append(b1, b2, b3); w.appendChild(row);
+  say('Great job! Bye-bye!');
+}
+
+function showLearn() {
+  pause(true); ui();
+  if (view !== 'learn' && !APP) history.pushState({ k: 'learn' }, '');
+  view = 'learn';
+  $('#home').hidden = true; $('#reader').hidden = true; $('#learn').hidden = false;
+  applyLearnPrefs(); learnMenu();
+}
+$('#openLearn').addEventListener('click', showLearn);
+$('#lBack').addEventListener('click', () => goBack());
+$('#lRead').addEventListener('click', () => { L.read = !L.read; saveL(); applyLearnPrefs(); });
+$('#lHelp').addEventListener('click', () => { L.help = !L.help; saveL(); applyLearnPrefs(); updateTr(); });
+$('#lvl').addEventListener('change', e => { L.level = e.target.value; saveL(); applyLearnPrefs(); if (view === 'learn' && !LS.stage) learnMenu(); });
+$('#rdm').addEventListener('change', e => { L.read = e.target.value === 'read'; saveL(); applyLearnPrefs(); });
+$('#hlp').addEventListener('change', e => { L.help = e.target.value === 'on'; saveL(); applyLearnPrefs(); updateTr(); });
+$('#learnThumb').innerHTML = ART.svg('h_ball');
+
+/* ---------- back button ---------- */
+function doClose() {
+  const d = document.querySelector('dialog[open]');
+  if (d) { d.close(); return true; }
+  if (!$('#game').hidden) { closeGame(); return true; }
+  if (view === 'learn') { if (LS.stage) learnMenu(); else showHome(); return true; }
+  if (view === 'reader') { showHome(); return true; }
+  return false;
+}
+function goBack() {
+  if (!APP && history.state && history.state.k) { history.back(); return; }
+  doClose();
+}
+$('#rBack').addEventListener('click', goBack);
+$('#gameBack').addEventListener('click', goBack);
+addEventListener('popstate', doClose);
+if (APP) {
+  try { APP.addListener('backButton', () => { if (!doClose()) APP.exitApp(); }); } catch (e) {}
+}
+
+/* ---------- controls & dialogs ---------- */
+document.querySelectorAll('[data-open="set"]').forEach(b => b.addEventListener('click', () => $('#dlgSet').showModal()));
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => b.closest('dialog').close()));
+document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+
+$('#play').addEventListener('click', toggle);
+$('#prev').addEventListener('click', () => step(-1));
+$('#next').addEventListener('click', () => step(1));
+$('#rText').addEventListener('click', e => {
+  const w = e.target.closest('.w'); if (!w) return;
+  speakWord(w.dataset.w, w);
+});
+$('#pos').addEventListener('input', e => {
+  $('#posLabel').textContent = (+e.target.value + 1) + ' / ' + st.units.length;
+});
+$('#pos').addEventListener('change', e => {
+  const i = +e.target.value;
+  if (st.playing) startAt(i); else { st.idx = i; st.done = false; mark(true); ui(); saveIdx(); }
+});
+addEventListener('pagehide', stopSpeech);
+
+/* ---------- start ---------- */
+if (!HAS_TTS) toast('Text-to-speech is not supported on this device.');
+else {
+  loadVoices();
+  if (synth && !NATIVE_TTS) synth.onvoiceschanged = loadVoices;
+  setTimeout(loadVoices, 600);
+}
+document.querySelectorAll('[data-ico]').forEach(el => { el.innerHTML = ICONS[el.dataset.ico]; });
+applySettings();
+applyLearnPrefs();
+renderStories();
+renderGames();
+})();
 </script>
 </body>
-</html>
+ </html>
